@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表征工程实验室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath stroke=%27%23008072%27 stroke-width=%273%27 fill=%27none%27 d=%27M3 18 9 7l5 7 7-10%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script defer src="metrics-data.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18 9 7l5 7 7-10M3 13l6 5 5-8 7 4"/></svg></span><div><h1>表征工程实验室</h1><p>Transformer · 激活干预 · 数值验证</p></div></div>
+  <label class="dataset">实验设备 <select id="dataset"><option value="cpu">Mac M4 · CPU</option><option value="cuda">RTX 4090 · CUDA</option></select></label>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>课程目录</h2>
+    <nav id="navigation" aria-label="实验课程"></nav>
+    <a class="doc-link" href="../index.html#path">返回总览 ↗</a>
+  </aside>
+  <main id="workspace">
+    <header class="heading"><div id="source-label" class="badge"></div><h2 id="module-title"></h2><p id="module-description"></p></header>
+    <section class="panel plot-panel" aria-label="实验图形">
+      <div id="controls" class="controls"></div>
+      <div id="chart"></div>
+      <div id="readout" class="readout" aria-live="polite"></div>
+    </section>
+  </main>
+  <aside class="details">
+    <h2>数学与源码</h2>
+    <div id="formula" class="formula"></div>
+    <p id="explanation"></p>
+    <h3>张量 Shape</h3><code id="shape"></code>
+    <h3>关键源码</h3><pre id="snippet"></pre>
+    <a id="lesson" class="doc-link">阅读本节文档 ↗</a>
+    <div class="glossary"><h3>术语</h3><div id="terms"></div></div>
+  </aside>
+</div>
+<noscript>需要本地 JavaScript 才能操作可视化。实验指标仍可从 outputs/metrics 打开。</noscript>
+</body>
+</html>

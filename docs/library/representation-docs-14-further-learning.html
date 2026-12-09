@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>进一步学习与扩展练习</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/14-further-learning.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>进一步学习与扩展练习</h1>
+<article><h2 id="进一步学习与扩展练习">进一步学习与扩展练习</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>在 CPU 上完成从单方向到子空间、统计验证与源码比较的学习计划。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>先复用受控合成实验跨过理论与工程的鸿沟，再阅读复杂模型行为。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>可改变一个变量并预先给出预测的实验优于扩大模型规模。多 seed、留出与负对照有助于评估稳健性。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>多轴正交补为 P=I−QQᵀ，条件 QᵀQ=I；方向角通过 arccos(cosine) 恢复。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>Q 的列是一组正交单位方向，D×k，P 为 D×D。不同 seed 给出估计分布，而不是只给一个点。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>在三维取 Q=[e₁,e₂]，P 把 (2,3,4) 变为 (0,0,4)。改用不正交的两列时 QR 正交化后再计算。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>Q [D,k]，x [D]，Qᵀx [k]；无需构造 D² 矩阵即可计算 x−Q(Qᵀx)。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>缓存 Q 与固定随机状态，不保存所有高维输入；用机制测试验证 hook 与量化布局。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">完整实验入口</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">全部实验实现</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/tests/test_lab.py">单元测试</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/notebooks/representation_engineering_lab.ipynb">课程 Notebook</a></p>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>先扩 03 的数据生成器，再扩 04 投影，使用原试验和独立留出检查，再加一项单元测试。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<p>在项目根目录执行：</p>
+<pre><code>bash experiments/run_mac.sh
+bash experiments/run_mac.sh test</code></pre>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">纯离线网页</a>。如果已有带 PyTorch 的解释器，直接用 python -m experiments.run --device cpu。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<div class="table-scroll"><table><thead><tr><th>项目</th><th>Mac CPU 实测</th></tr></thead><tbody>
+<tr><td>随机 Transformer</td><td>152,448 参数；logits [2, 12, 128]</td></tr>
+<tr><td>Activation Capture</td><td>整层 153,600 bytes；单 token 12,800 bytes；清理通过</td></tr>
+<tr><td>σ=.75 的方向误差</td><td>8 条/组 56.88°；512 条/组 10.58°</td></tr>
+<tr><td>玩具矩阵</td><td>原矩阵秩 8；左乘秩 8；右乘秩 7</td></tr>
+<tr><td>多目标</td><td>35 Trials，选中 24；留出风格 0.359，留出 KL 0.186</td></tr>
+<tr><td>量化输出 RMSE</td><td>INT4 0.7596；INT8 0.0421</td></tr>
+<tr><td>历史安全探针</td><td>A 4/4；C 2/4；配对差 -0.50</td></tr>
+<tr><td>权限契约</td><td>模拟 8/8；没有实际执行任何工具</td></tr>
+</tbody></table></div>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">Mac M4 运行日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">4090 运行日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/pytest-cuda.log">CUDA 单测日志</a></p>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/03-direction-error-619dd7e8.png" alt="方向估计当前基准" loading="lazy"></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>原结果提供基线。新增实验要区分重复验证和扩展假设，不用同一数据决定预期。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>一次同时更换 dtype、维数和噪声会失去控制。探索之后需要新的固定评估。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>推荐顺序：读 <a href="https://arxiv.org/abs/2310.01405">RepE</a> 的定义，读 <a href="https://arxiv.org/abs/2312.06681">CAA</a> 的指标，再读 <a href="https://github.com/TransformerLensOrg/TransformerLens">TransformerLens</a> 的 HookCache。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>外接 SSD 保存源码、JSON、图与 Markdown；本地设备可持续运行。部署比较扩展到带预算的多目标。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<p>为何需要负对照？答：等幅无关方向可区分整体尺度效应和目标方向的特异性。</p>
+<h2 id="19-练习">19 练习</h2>
+<p>三步练习：加入无关方向负对照；用 QR 处理双轴；改量化块尺寸并解释方向误差。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>把扩展落实成可复现的小实验，记录假设、证据、边界和复盘。</p></article></main></body></html>

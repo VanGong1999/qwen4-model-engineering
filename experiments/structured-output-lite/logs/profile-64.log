@@ -1,0 +1,96 @@
+0.01.104.586 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.01.147.256 W model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring
+0.01.147.265 W model has unused tensor blk.40.hc_attn_up.weight (size = 1441792 bytes) -- ignoring
+0.01.147.292 W model has unused tensor blk.40.hc_attn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.01.147.365 W model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring
+0.01.147.372 W model has unused tensor blk.40.hc_ffn_up.weight (size = 1441792 bytes) -- ignoring
+0.01.147.398 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.01.147.503 W model has unused tensor blk.40.attn_q.weight (size = 11534336 bytes) -- ignoring
+0.01.147.531 W model has unused tensor blk.40.attn_k.weight (size = 720896 bytes) -- ignoring
+0.01.147.557 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.01.147.593 W model has unused tensor blk.40.attn_output.weight (size = 5767168 bytes) -- ignoring
+0.01.147.622 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.01.147.629 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.01.147.634 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.01.147.661 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.01.147.690 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.01.147.697 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.01.147.702 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.01.147.728 W model has unused tensor blk.40.ffn_down_exps.weight (size = 184549376 bytes) -- ignoring
+0.01.147.779 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 184549376 bytes) -- ignoring
+0.01.147.806 W model has unused tensor blk.40.ffn_up_exps.weight (size = 184549376 bytes) -- ignoring
+0.01.147.835 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.01.147.862 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 720896 bytes) -- ignoring
+0.01.147.889 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 720896 bytes) -- ignoring
+0.01.147.915 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 720896 bytes) -- ignoring
+0.01.147.942 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 5767168 bytes) -- ignoring
+0.01.147.970 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.01.147.977 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.01.147.983 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.01.147.988 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1441792 bytes) -- ignoring
+0.01.148.014 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1441792 bytes) -- ignoring
+0.06.370.320 I cmn          init: llama threadpool init, n_threads = 10
+Profiled 1 ext-02779 1372 tokens
+Profiled 2 ext-05538 633 tokens
+Profiled 3 ext-02233 1492 tokens
+Profiled 4 hermes-func-calling.json-cd9be93a-ca47-474e-af45-45afe0d67a31 1165 tokens
+Profiled 5 hermes-func-calling-singleturn.json-a0b55b75-0b32-4e82-9c04-79963e4225b1 1017 tokens
+Profiled 6 hermes-func-calling-singleturn.json-48074b33-cc5c-43fa-ac3c-19821f1a5cb2 806 tokens
+Profiled 7 hermes-json-mode-singleturn.json-ecfa774b-211c-4148-8dd7-a650c8046c3e 410 tokens
+Profiled 8 wikitext-2-train-15118 168 tokens
+Profiled 9 ext-01840 611 tokens
+Profiled 10 ext-05543 881 tokens
+Profiled 11 ext-03664 901 tokens
+Profiled 12 hermes-func-calling.json-927201c6-e8c6-46cf-bfac-f3f78261fb32 1341 tokens
+Profiled 13 hermes-func-calling-singleturn.json-a28cafb9-73e3-4491-8645-2dbac06c0403 936 tokens
+Profiled 14 hermes-func-calling-singleturn.json-7c88171a-a3cc-408b-9e8c-9a4af95605dd 954 tokens
+Profiled 15 hermes-json-mode-singleturn.json-82d5f7ec-c785-45d5-ab94-7bd2fe26cc49 395 tokens
+Profiled 16 wikitext-2-train-544 200 tokens
+Profiled 17 ext-00436 1270 tokens
+Profiled 18 ext-01659 812 tokens
+Profiled 19 ext-04563 772 tokens
+Profiled 20 hermes-func-calling.json-09b73800-90c3-4db9-8ec9-f9fd11bef152 1066 tokens
+Profiled 21 hermes-func-calling-singleturn.json-0f3116c3-63d0-4b0e-84ad-a50c89247921 642 tokens
+Profiled 22 hermes-func-calling-singleturn.json-06cd425e-6ec5-41ba-8188-1c7de885464b 630 tokens
+Profiled 23 hermes-json-mode-singleturn.json-cac05410-4e89-4ba4-b6a4-6e29ae1ebcb4 266 tokens
+Profiled 24 wikitext-2-train-19126 179 tokens
+Profiled 25 ext-05108 833 tokens
+Profiled 26 ext-05037 951 tokens
+Profiled 27 ext-04165 864 tokens
+Profiled 28 hermes-func-calling.json-e7c6bf5e-a5b5-45d6-b2e8-609229966e86 750 tokens
+Profiled 29 hermes-func-calling-singleturn.json-fa29fd38-a8f1-406f-bdcc-2647789b3a06 819 tokens
+Profiled 30 hermes-func-calling-singleturn.json-d43227ba-5022-4cfc-8b70-24fae64d82dd 785 tokens
+Profiled 31 hermes-json-mode-singleturn.json-593629f6-5769-4667-8ea9-892b4230f744 338 tokens
+Profiled 32 wikitext-2-train-23393 239 tokens
+Profiled 33 ext-01912 690 tokens
+Profiled 34 ext-00992 821 tokens
+Profiled 35 ext-00565 933 tokens
+Profiled 36 hermes-func-calling.json-7be2b03a-4998-46e8-a3cd-3b9f204f0e7f 840 tokens
+Profiled 37 hermes-func-calling-singleturn.json-a67a8579-21eb-4945-a11a-45ec9c4bd902 903 tokens
+Profiled 38 hermes-func-calling-singleturn.json-817491b5-4ada-4c59-865d-9ed72e70c308 390 tokens
+Profiled 39 hermes-json-mode-singleturn.json-44cb9347-95dc-4c92-ad0a-36a71e182183 417 tokens
+Profiled 40 wikitext-2-train-27709 297 tokens
+Profiled 41 ext-05483 1203 tokens
+Profiled 42 ext-03517 1073 tokens
+Profiled 43 ext-03708 845 tokens
+Profiled 44 hermes-func-calling.json-d3436463-fe9e-4df5-bf50-2be991e64b45 1321 tokens
+Profiled 45 hermes-func-calling-singleturn.json-08b13fbd-23a4-47c6-b562-c2c816d0016d 457 tokens
+Profiled 46 hermes-func-calling-singleturn.json-cfce1eae-5b6a-4c83-b6bc-de0923a63dc6 1135 tokens
+Profiled 47 hermes-json-mode-singleturn.json-28d78aef-9bc9-48de-8e87-79521906e289 363 tokens
+Profiled 48 wikitext-2-train-4207 207 tokens
+Profiled 49 ext-00861 785 tokens
+Profiled 50 ext-04485 680 tokens
+Profiled 51 ext-00869 1203 tokens
+Profiled 52 hermes-func-calling.json-16857ec5-9fae-4ae7-abc0-7203bd8379bb 1163 tokens
+Profiled 53 hermes-func-calling-singleturn.json-32372914-c129-4170-a7b1-0bb79e2e1854 992 tokens
+Profiled 54 hermes-func-calling-singleturn.json-e2179bbd-eb9e-4ac2-9105-17b3b5db6393 1577 tokens
+Profiled 55 hermes-json-mode-singleturn.json-a8441b8a-61ec-4293-9736-3de13be3f11b 294 tokens
+Profiled 56 wikitext-2-train-20338 142 tokens
+Profiled 57 ext-03106 1026 tokens
+Profiled 58 ext-01782 1194 tokens
+Profiled 59 ext-01163 1165 tokens
+Profiled 60 hermes-func-calling.json-31e916fa-448a-44c8-bb73-412e8f57d3bd 927 tokens
+Profiled 61 hermes-func-calling-singleturn.json-4bcd9899-ff5b-467b-b007-a95d686bb826 1237 tokens
+Profiled 62 hermes-func-calling-singleturn.json-38b0d5b8-595e-43fd-8e1d-3a2304e5de73 666 tokens
+Profiled 63 hermes-json-mode-singleturn.json-985cab1a-d58d-4441-b6bf-56a31a55d353 468 tokens
+Profiled 64 wikitext-2-train-14863 146 tokens

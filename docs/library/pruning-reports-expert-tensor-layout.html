@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GGUF 专家张量布局</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/structured-output-lite/reports/expert_tensor_layout.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">GGUF 剪枝</p><h1>GGUF 专家张量布局</h1>
+<article><h2 id="gguf-专家张量布局">GGUF 专家张量布局</h2>
+<p>架构 <code>qwen4exp</code>。文件中的专家总宽度 256，Top-K 8。</p>
+<p>含专家张量的层号共 41 层。量化类型、真实偏移与字节请查阅 <code>tensor_inventory.csv</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>分片</th><th>张量对齐</th><th>数据起点</th><th>逻辑文件字节</th></tr></thead><tbody>
+<tr><td><code>Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf</code></td><td>32</td><td>11,006,560</td><td>24,719,106,144</td></tr>
+<tr><td><code>Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf</code></td><td>32</td><td>192</td><td>11,520,258,240</td></tr>
+</tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>区域</th><th>Tensor payload (bytes)</th><th>元素数</th></tr></thead><tbody>
+<tr><td>attention</td><td>1,570,015,744</td><td>1,485,098,112</td></tr>
+<tr><td>other</td><td>929,203,200</td><td>1,221,989,120</td></tr>
+<tr><td>ple</td><td>11,562,364,928</td><td>20,501,487,616</td></tr>
+<tr><td>routed</td><td>22,030,581,760</td><td>33,039,056,896</td></tr>
+<tr><td>shared</td><td>136,192,000</td><td>129,058,816</td></tr>
+</tbody></table></div>
+<p>独立 PLE 表 <code>per_layer_token_embd.weight</code> 采用 IQ4_NL，形状为 <code>128x160003584</code>，张量负载为 11,520,258,048 字节。</p>
+<p>量化栈采用 GGML 最外侧专家维度。Router、Gate、Up 与 Down 使用统一保留集合。共享专家、Attention、PLE 和其他张量的量化负载按原始字节保留。</p>
+<p>Router 的 GGML 形状为 <code>[2048,256]</code>，Gate 与 Up 为 <code>[2048,512,256]</code>，Down 为 <code>[512,2048,256]</code>。共享专家投影宽度为 512，使用单独的 sigmoid 门控。</p>
+<div class="table-scroll"><table><thead><tr><th>层</th><th>Attention</th><th>Router</th><th>Routed Gate / Up / Down</th><th>Shared Gate / Up / Down</th><th>Routed Bias / Scale</th></tr></thead><tbody>
+<tr><td>0</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>1</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>2</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>3</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>4</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>5</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>6</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>7</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>8</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>9</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>10</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>11</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>12</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>13</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>14</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>15</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q4_K / Q4_K / Q5_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>16</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>17</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>18</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>19</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q4_K / Q4_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>20</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>21</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>22</td><td>Gated DeltaNet</td><td>F32</td><td>Q4_K / Q4_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>23</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q4_K / Q4_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>24</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>25</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>26</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>27</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>28</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>29</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>30</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>31</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>32</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>33</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>34</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>35</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>36</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>37</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>38</td><td>Gated DeltaNet</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>39</td><td>Qwen Sparse Attention</td><td>F32</td><td>Q5_K / Q5_K / Q6_K</td><td>Q8_0 / Q8_0 / Q8_0</td><td>无</td></tr>
+<tr><td>40</td><td>Qwen Sparse Attention（MTP）</td><td>F32</td><td>Q5_K / Q5_K / Q5_K</td><td>Q5_K / Q5_K / Q5_K</td><td>无</td></tr>
+</tbody></table></div></article></main></body></html>

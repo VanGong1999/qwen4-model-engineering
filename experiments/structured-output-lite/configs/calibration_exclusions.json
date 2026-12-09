@@ -1,0 +1,6 @@
+{
+  "hermes-func-calling-singleturn.json-6a80720d-3d9d-4aed-9e1a-1935ca3e5591": {
+    "reason": "Native GGUF template preflight exceeds the 2048-token calibration context.",
+    "tokens": 2056
+  }
+}

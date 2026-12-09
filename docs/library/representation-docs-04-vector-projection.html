@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Vector Projection 与正交分解</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/04-vector-projection.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>Vector Projection 与正交分解</h1>
+<article><h2 id="vector-projection-与正交分解">Vector Projection 与正交分解</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>从点积推导投影，并验证二维、三维和高维浮点计算。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>删除一个坐标成分和测量方向漂移共用同一个几何算子。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>把平行分量写为 cû，由 (x−cû)·û=0 解出 c。ûûᵀ 的像空间只有 u 的张成方向。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>‖x‖₂=√Σxᵢ²；cosθ=(x·u)/(‖x‖‖u‖)；x∥=(x·û)û；x⊥=(I−ûûᵀ)x；‖x‖²=‖x∥‖²+‖x⊥‖²。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>x 是被分解向量，û 为单位轴，I 为 D 阶单位矩阵。正交补投影秩 D−1，特征值为 0 一次、1 共 D−1 次。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>x=(3,4)，û=(1,1)/√2。x∥=(3.5,3.5)，x⊥=(−0.5,0.5)。平方范数 24.5+0.5=25。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>x 与 û 各 [D]，P⊥ [D,D]，D=2、3、64、256；比较 float32 与 float64。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>显示完整投影矩阵需 D² 元素。仅求 x⊥ 可用一次点积加缩放，时间/附加空间 O(D)。256² 个 float64 占 512 KiB。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/model.py">模型与 Hook</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/geometry.py">数学函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/evaluation.py">评估函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">完整实验模块</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">可运行入口</a></p>
+<p>当前实验函数的完整实现如下，依赖由上方完整模块导入。</p>
+<pre><code>def projection_study(g):
+    rows = []
+    for size in (2, 3, 64, 256):
+        x = torch.randn(size, generator=g, dtype=torch.float64)
+        v = unit(torch.randn(size, generator=g, dtype=torch.float64))
+        for dtype in (torch.float32, torch.float64):
+            xd, vd = x.to(dtype), v.to(dtype)
+            parallel, perpendicular = project(xd, vd)
+            projector = orthogonal_projector(vd)
+            rank_one = torch.outer(vd, vd)
+            row = {
+                &quot;dimensions&quot;: size, &quot;dtype&quot;: str(dtype), &quot;original_norm&quot;: xd.norm().item(),
+                &quot;parallel_norm&quot;: parallel.norm().item(), &quot;perpendicular_norm&quot;: perpendicular.norm().item(),
+                &quot;orthogonality_error&quot;: abs((perpendicular @ vd).item()),
+                &quot;pythagoras_error&quot;: abs((xd.square().sum() - parallel.square().sum() - perpendicular.square().sum()).item()),
+                &quot;symmetry_error&quot;: (projector - projector.T).abs().max().item(),
+                &quot;idempotence_error&quot;: (projector @ projector - projector).abs().max().item(),
+                &quot;rank&quot;: int(torch.linalg.matrix_rank(projector)),
+                &quot;removed_rank&quot;: int(torch.linalg.matrix_rank(rank_one)),
+                &quot;selected_eigenvalues&quot;: torch.linalg.eigvalsh(projector)[[0, -1]].tolist(),
+            }
+            if size &lt;= 3:
+                row.update(x=xd.tolist(), direction=vd.tolist(), parallel=parallel.tolist(), perpendicular=perpendicular.tolist())
+            rows.append(row)
+    return {&quot;checks&quot;: rows}</code></pre>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>project 先归一化再施加点积。显式投影矩阵用于检验对称、幂等、秩与特征值。实验还核对范数和勾股恒等式。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<pre><code>bash experiments/run_mac.sh</code></pre>
+<p>该命令复跑十组。当前章节读取 outputs/metrics/04.json。远端运行参数见 <a href="representation-readme.html">README</a>。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<p>Mac M4 CPU · PyTorch 2.8.0 · seed 20261209。<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/04.json">Mac CPU JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/04.json">RTX 4090 JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">CPU 日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">CUDA 日志</a></p>
+<div class="table-scroll"><table><thead><tr><th>D</th><th>dtype</th><th>‖x‖</th><th>‖x∥‖</th><th>‖x⊥‖</th><th>正交残差</th><th>幂等误差</th><th>秩</th></tr></thead><tbody>
+<tr><td>2</td><td>torch.float32</td><td>0.55777</td><td>0.011775</td><td>0.55765</td><td>1.4901e-08</td><td>8.9407e-08</td><td>1</td></tr>
+<tr><td>2</td><td>torch.float64</td><td>0.55777</td><td>0.011775</td><td>0.55765</td><td>0</td><td>6.9389e-17</td><td>1</td></tr>
+<tr><td>3</td><td>torch.float32</td><td>1.2623</td><td>0.35779</td><td>1.2106</td><td>7.4506e-09</td><td>8.9407e-08</td><td>2</td></tr>
+<tr><td>3</td><td>torch.float64</td><td>1.2623</td><td>0.35779</td><td>1.2106</td><td>5.5511e-17</td><td>1.1102e-16</td><td>2</td></tr>
+<tr><td>64</td><td>torch.float32</td><td>6.531</td><td>0.33528</td><td>6.5224</td><td>1.4901e-08</td><td>3.5763e-07</td><td>63</td></tr>
+<tr><td>64</td><td>torch.float64</td><td>6.531</td><td>0.33528</td><td>6.5224</td><td>1.1102e-16</td><td>5.5511e-16</td><td>63</td></tr>
+<tr><td>256</td><td>torch.float32</td><td>15.09</td><td>1.7428</td><td>14.989</td><td>5.9605e-08</td><td>8.9407e-07</td><td>255</td></tr>
+<tr><td>256</td><td>torch.float64</td><td>15.09</td><td>1.7428</td><td>14.989</td><td>6.9389e-16</td><td>1.2212e-15</td><td>255</td></tr>
+</tbody></table></div>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/04-orthogonal-projection-383cf1f2.png" alt="本节实测图" loading="lazy"></p>
+<p><a href="../assets/04-orthogonal-projection-cdf03570.svg">SVG 原图</a></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>分析 dtype 对正交点积和幂等误差的影响。交互几何坐标轴按等长单位显示，三维数值用相同实验的 PNG/SVG。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>对未归一化 u 直接用 (x·u)u 会错 ‖u‖²，float32 下不能用绝对相等判断正交。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>多个方向先构造正交基 Q。叠加非正交 rank-1 投影一般不满足幂等。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>在 GGUF 中矩阵数值和物理字节是不同层，投影约束无法代替块布局校验。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<p>为什么投影两次和一次一样？第一次后输入已在正交补，第二次平行分量为零。</p>
+<h2 id="19-练习">19 练习</h2>
+<p>在交互页把 x 设成平行、反向平行、垂直；再给 256 维两种精度选数值容差。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>确定空间、单位长度与 dtype，再核验对称、幂等和范数关系。</p></article></main></body></html>

@@ -1,0 +1,9 @@
+case,expected,allowed
+lookup,True,True
+missing scope,False,False
+extra parameter,False,False
+boolean id,False,False
+unknown tool,False,False
+save authorized,True,True
+save unconfirmed,False,False
+save blank,False,False

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Qwen4 模型工程实战。用可复现的实验理解专家剪枝、GGUF 部署与表征工程。">
+<meta name="theme-color" content="#f5f7fa">
+<title>Qwen4 模型工程实战</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23122134'/%3E%3Cpath d='M8 18l5-8 4 7 7-6M17 17l5 6' fill='none' stroke='%238becce' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M5 18l6-9 5 8 8-7M16 17l5 6"/><circle cx="5" cy="18" r="1.5"/><circle cx="24" cy="10" r="1.5"/></svg></span>
+    <span>Qwen4 模型工程 <small>实战记录</small></span>
+  </a>
+  <nav aria-label="主导航"><a href="#path">实验流程</a><a href="#results">实测对照</a><a href="#archive">数据台</a><a href="#library">文档库</a></nav>
+  <a class="repo-link" href="https://github.com/VanGong1999/qwen4-model-engineering">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="hero-label"><span></span> RTX 4090 实测 · Mac CPU 复现</div>
+      <h1>一次模型改造，<br>每一步都有证据。</h1>
+      <p>跟着两个真实完成的工程项目，理解 Qwen4 的 MoE 权重怎么变小、代价是什么，以及如何用随机小模型学会观察和干预内部表征。</p>
+      <div class="hero-actions"><a class="button primary" href="#path">沿实验流程阅读 <span>↓</span></a><a class="button secondary" href="#results">直接看实测</a></div>
+    </div>
+    <aside class="hero-graphic" aria-label="专家剪枝示意与实测摘要">
+      <div class="graphic-top"><div><div class="graphic-tag"><span></span> 实际模型 · Qwen4</div><div class="graphic-name">从 256 个路由专家到 192 个</div></div><div class="graphic-mark">GGUF</div></div>
+      <div class="expert-demo">
+        <div id="expert-demo-grid" class="demo-grid" aria-hidden="true"></div>
+        <div class="demo-key"><span><i></i> 保留 192</span><span><i></i> 裁去 64</span><small>示意图 · 每格代表 4 个专家</small></div>
+      </div>
+      <div class="hero-stats">
+        <div><span>部署体积</span><strong id="hero-size">−15.2%</strong><small>36.24 → 30.73 GB</small></div>
+        <div><span>4090 峰值显存</span><strong id="hero-vram">−4.36 GiB</strong><small>20.32 → 15.96 GiB</small></div>
+        <div><span>严格 Schema</span><strong id="hero-schema">92 / 96</strong><small>同一专项权重 + Grammar</small></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="projects wrap" aria-label="两个实验">
+    <article class="project mint"><div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/><circle cx="7" cy="7" r="1.6"/><circle cx="16" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/></svg></div><div><p class="eyebrow">Qwen4 / 真实权重</p><h2>专家剪枝与部署</h2><p>看路由数据如何影响专家选择，再用同硬件、同样本的 A–F 基准验收。</p><a href="#path" data-open-project="pruning">打开剪枝流程 <span>↗</span></a></div></article>
+    <article class="project violet"><div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4M4 4v16h16"/></svg></div><div><p class="eyebrow">Tiny Transformer / 合成教学</p><h2>表征工程实验室</h2><p>把注意力、激活 Hook、向量方向和概率变化拆成十个可重复的小实验。</p><a href="#path" data-open-project="representation">打开表征流程 <span>↗</span></a></div></article>
+  </section>
+
+  <section id="path" class="wrap section">
+    <div class="section-head"><div><p class="eyebrow">过程</p><h2>中间是怎么做的</h2></div><p>点选一个步骤，先读白话解释，再查看对应的代码、图表和可复查的记录。</p></div>
+    <div class="flow-shell panel">
+      <div class="tabs" aria-label="项目"><button type="button" id="path-pruning" data-project="pruning" aria-pressed="true">Qwen4 剪枝</button><button type="button" id="path-representation" data-project="representation" aria-pressed="false">表征工程</button></div>
+      <div class="flow-body"><ol id="flow-list" class="flow-list" aria-label="实验步骤"></ol><div id="flow-detail" class="flow-detail" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section id="results" class="wrap section">
+    <div class="section-head"><div><p class="eyebrow">实测</p><h2>改了之后，得到了什么</h2></div><p>切换六个对照组的指标，看到收益和代价。规模相近的低比特组也在同一张图里。</p></div>
+    <div class="result-grid">
+      <article class="panel result-card">
+        <div class="card-head"><div><h3>A–F 模型对照</h3><p id="metric-hint">同一批样本的六组实测。</p></div><label class="control">指标 <select id="benchmark-metric" aria-label="对照指标"></select></label></div>
+        <div id="benchmark-chart" class="bar-chart"></div>
+        <div class="chart-foot"><a href="#archive" data-open-table="benchmark">看完整数值与分母 ↗</a><a href="library/pruning-reports-benchmark-report.html">读完整 Benchmark ↗</a></div>
+      </article>
+      <article class="panel result-card result-notes">
+        <h3>如何解读</h3>
+        <div class="insight"><span>01</span><div><strong>专项剪枝比普通剪枝多答对 4 道工具题</strong><p>C 为 46/64，B 为 42/64。配对 95% 区间跨零，样本不足以确定优势能泛化。</p></div></div>
+        <div class="insight"><span>02</span><div><strong>同体积不等于同能力</strong><p>低比特完整模型 F 仅比 C 大 0.49%，在 BFCL 及 WikiText 上得分更好。</p></div></div>
+        <div class="insight"><span>03</span><div><strong>格式正确和内容正确应分别计分</strong><p>E 用 Grammar 通过 92/96 条严格 Schema 测试，提取内容全对为 40/64。</p></div></div>
+        <div class="insight"><span>04</span><div><strong>显存省了，主机内存峰值上升</strong><p>A → C 的 RSS 增加 5.64 GiB。Decode 中位数从 99.18 到 101.48 tok/s。</p></div></div>
+      </article>
+    </div>
+    <div class="result-grid equal secondary-results">
+      <article class="panel result-card" id="routes">
+        <div class="card-head"><div><h3>专家是怎么被选出来的</h3><p>128 条校准样本的逐层数据。将鼠标移到图上查看专家 ID。</p></div></div>
+        <div class="control-row"><label class="control">任务 <select id="heat-domain" aria-label="路由任务域"><option value="extraction">信息提取</option><option value="tool">工具调用</option><option value="json">JSON</option><option value="general">通用语言</option></select></label><label class="control">显示 <select id="heat-mode" aria-label="专家热力图模式"><option value="mass">层内路由占比</option><option value="selection">专项 192E 选择</option></select></label></div>
+        <div class="heatmap"><canvas id="routing-map" width="768" height="200" role="img" aria-label="四十层与二百五十六个专家的路由热力图"></canvas><div class="heat-labels"><span>专家 0</span><span id="routing-caption">专家 255</span></div></div>
+        <p id="routing-readout" class="detail-readout" aria-live="polite">40 层 × 256 个专家</p>
+        <div class="chart-foot"><a href="#archive" data-open-table="coverage">逐层覆盖率 ↗</a><a href="#archive" data-open-table="experts-192e">逐个专家索引 ↗</a></div>
+      </article>
+      <article class="panel result-card" id="direction">
+        <div class="card-head"><div><h3>多少样本才能看清一个方向</h3><p>先植入人工方向，再测估计方向与真值的夹角。角度越小越接近。</p></div></div>
+        <div class="control-row"><label class="control">噪声 σ <select id="noise" aria-label="合成方向噪声"></select></label></div>
+        <div id="direction-chart" class="bar-chart direction-chart"></div>
+        <div class="chart-foot"><a href="lab/">进入 14 模块互动实验室 ↗</a><a href="#archive" data-open-table="cpu-direction">查看重复实验数字 ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="archive">
+    <div class="section-head"><div><p class="eyebrow">数据</p><h2>自己核对一遍</h2></div><p>按项目和数据表筛选，检查数据行或绘制数值分布。每张表都可以下载 CSV、JSON，并回到原始记录。</p></div>
+    <div class="panel archive-panel">
+      <div class="archive-tools"><label class="control">项目 <select id="archive-group" aria-label="数据所属项目"></select></label><label class="control grow">数据表 <select id="archive-table" aria-label="选择数据表"></select></label><label class="control grow">搜索 <input id="archive-search" type="search" placeholder="样本 ID、类型或数值" aria-label="搜索当前数据表"></label></div>
+      <div id="archive-description" class="archive-description"></div>
+      <div class="archive-chart-row"><label class="control">数值分布 <select id="archive-numeric" aria-label="选择直方图指标"><option value="">不显示</option></select></label><div id="archive-histogram"></div></div>
+      <div id="archive-grid" class="table-scroll" aria-live="polite"></div>
+      <div class="archive-footer"><span id="archive-count" aria-live="polite"></span><div><button type="button" id="archive-back">上一页</button><button type="button" id="archive-next">下一页</button></div></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="library">
+    <div class="section-head"><div><p class="eyebrow">文档</p><h2>从白话到源码</h2></div><p>项目复现、GGUF 布局与评估报告、表征工程的 15 篇中文课程和面试题。</p></div>
+    <div class="library-tools"><label class="control">项目 <select id="library-project" aria-label="文档项目"><option value="">全部</option><option>GGUF 剪枝</option><option>表征工程</option></select></label><label class="control grow">搜索文档 <input type="search" id="library-search" placeholder="例如：路由、量化、激活、Pareto" aria-label="搜索文档"></label><a class="button secondary" id="book-link">下载 41 页中文手册 ↓</a></div>
+    <div id="document-list" class="document-grid"></div>
+    <button type="button" class="more" id="library-more">展开全部文档</button>
+  </section>
+
+  <section class="wrap section" id="figures">
+    <div class="section-head"><div><p class="eyebrow">图表</p><h2>实测图册</h2></div><p>权重体积、专家热力图、输出概率和量化误差。点击放大查看原图。</p></div>
+    <div id="gallery-list" class="gallery-grid"></div>
+  </section>
+
+  <section class="wrap section closing" id="run">
+    <div><h2>自己复现</h2><p>可直接在 GitHub 查看两套项目源码、命令和原始文档。发布版 192E 模型的两片 GGUF 放在模型仓库。</p></div>
+    <div><a class="button secondary" href="library/pruning-readme.html">复现剪枝项目 ↗</a><a class="button secondary" href="library/representation-readme.html">复现表征项目 ↗</a><a class="button secondary" href="https://huggingface.co/gong0907/Qwen4-35B-A3B-StructuredOutput-Lite-GGUF">Hugging Face ↗</a><a class="button secondary" href="https://modelscope.cn/models/gongfan990/Qwen4-35B-A3B-StructuredOutput-Lite-GGUF">ModelScope ↗</a></div>
+  </section>
+</main>
+<dialog id="row-dialog"><div class="card-head"><h3>数据行详情</h3><form method="dialog"><button type="submit">关闭</button></form></div><pre id="row-content"></pre></dialog>
+<div id="site-error" role="alert" hidden class="wrap error">实验数据加载失败。可从 GitHub 仓库查看项目文件。</div>
+<footer class="footer"><div class="wrap"><span>Qwen4 模型工程实战</span><a href="#top">回到顶部 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,237 @@
+{
+  "sweep": [
+    {
+      "layer": 0,
+      "alpha": -4,
+      "hidden_l2_change": 4.2319841384887695,
+      "hidden_cosine": 0.9465912580490112,
+      "logits_rms_change": 0.1924673169851303,
+      "probability_total_variation": 0.0753478854894638,
+      "style_probe_probability": 0.007880697026848793,
+      "non_target_conditional_tv": 0.07542161643505096,
+      "kl": 0.018841754645109177
+    },
+    {
+      "layer": 0,
+      "alpha": -2,
+      "hidden_l2_change": 2.123722553253174,
+      "hidden_cosine": 0.9854650497436523,
+      "logits_rms_change": 0.10202587395906448,
+      "probability_total_variation": 0.04019308090209961,
+      "style_probe_probability": 0.05708849057555199,
+      "non_target_conditional_tv": 0.04023243486881256,
+      "kl": 0.00529946805909276
+    },
+    {
+      "layer": 0,
+      "alpha": -1,
+      "hidden_l2_change": 1.0631532669067383,
+      "hidden_cosine": 0.9962663650512695,
+      "logits_rms_change": 0.05208727344870567,
+      "probability_total_variation": 0.020581383258104324,
+      "style_probe_probability": 0.13710974156856537,
+      "non_target_conditional_tv": 0.020601948723196983,
+      "kl": 0.0013809818774461746
+    },
+    {
+      "layer": 0,
+      "alpha": 0,
+      "hidden_l2_change": 0.0,
+      "hidden_cosine": 1.0,
+      "logits_rms_change": 0.0,
+      "probability_total_variation": 0.0,
+      "style_probe_probability": 0.2760595381259918,
+      "non_target_conditional_tv": 0.0,
+      "kl": 0.0
+    },
+    {
+      "layer": 0,
+      "alpha": 1,
+      "hidden_l2_change": 1.0638569593429565,
+      "hidden_cosine": 0.9961940050125122,
+      "logits_rms_change": 0.053210847079753876,
+      "probability_total_variation": 0.021149467676877975,
+      "style_probe_probability": 0.44896337389945984,
+      "non_target_conditional_tv": 0.021178778260946274,
+      "kl": 0.0014395819744095206
+    },
+    {
+      "layer": 0,
+      "alpha": 2,
+      "hidden_l2_change": 2.126267433166504,
+      "hidden_cosine": 0.9848992228507996,
+      "logits_rms_change": 0.1064383015036583,
+      "probability_total_variation": 0.042434632778167725,
+      "style_probe_probability": 0.625311017036438,
+      "non_target_conditional_tv": 0.04250379651784897,
+      "kl": 0.005755295045673847
+    },
+    {
+      "layer": 0,
+      "alpha": 4,
+      "hidden_l2_change": 4.238597869873047,
+      "hidden_cosine": 0.942457914352417,
+      "logits_rms_change": 0.20892295241355896,
+      "probability_total_variation": 0.08374935388565063,
+      "style_probe_probability": 0.9013317823410034,
+      "non_target_conditional_tv": 0.0839485377073288,
+      "kl": 0.022139539942145348
+    },
+    {
+      "layer": 1,
+      "alpha": -4,
+      "hidden_l2_change": 4.064023017883301,
+      "hidden_cosine": 0.951573371887207,
+      "logits_rms_change": 0.1836782693862915,
+      "probability_total_variation": 0.0733015164732933,
+      "style_probe_probability": 0.009223086759448051,
+      "non_target_conditional_tv": 0.07359161972999573,
+      "kl": 0.017481740564107895
+    },
+    {
+      "layer": 1,
+      "alpha": -2,
+      "hidden_l2_change": 2.0347540378570557,
+      "hidden_cosine": 0.9868468642234802,
+      "logits_rms_change": 0.09718765318393707,
+      "probability_total_variation": 0.03892919421195984,
+      "style_probe_probability": 0.061484500765800476,
+      "non_target_conditional_tv": 0.03909878060221672,
+      "kl": 0.004908683244138956
+    },
+    {
+      "layer": 1,
+      "alpha": -1,
+      "hidden_l2_change": 1.0178086757659912,
+      "hidden_cosine": 0.9966181516647339,
+      "logits_rms_change": 0.04963481053709984,
+      "probability_total_variation": 0.019927237182855606,
+      "style_probe_probability": 0.1415327489376068,
+      "non_target_conditional_tv": 0.02001933753490448,
+      "kl": 0.0012812992790713906
+    },
+    {
+      "layer": 1,
+      "alpha": 0,
+      "hidden_l2_change": 0.0,
+      "hidden_cosine": 1.0,
+      "logits_rms_change": 0.0,
+      "probability_total_variation": 0.0,
+      "style_probe_probability": 0.2760595381259918,
+      "non_target_conditional_tv": 0.0,
+      "kl": 0.0
+    },
+    {
+      "layer": 1,
+      "alpha": 1,
+      "hidden_l2_change": 1.018044352531433,
+      "hidden_cosine": 0.9965306520462036,
+      "logits_rms_change": 0.05089320242404938,
+      "probability_total_variation": 0.020623259246349335,
+      "style_probe_probability": 0.44248533248901367,
+      "non_target_conditional_tv": 0.020736049860715866,
+      "kl": 0.0013472181744873524
+    },
+    {
+      "layer": 1,
+      "alpha": 2,
+      "hidden_l2_change": 2.0356993675231934,
+      "hidden_cosine": 0.9861608743667603,
+      "logits_rms_change": 0.10213217884302139,
+      "probability_total_variation": 0.041537053883075714,
+      "style_probe_probability": 0.6136865019798279,
+      "non_target_conditional_tv": 0.04177514463663101,
+      "kl": 0.005423123948276043
+    },
+    {
+      "layer": 1,
+      "alpha": 4,
+      "hidden_l2_change": 4.067749500274658,
+      "hidden_cosine": 0.9465166330337524,
+      "logits_rms_change": 0.20213687419891357,
+      "probability_total_variation": 0.08261281251907349,
+      "style_probe_probability": 0.890963077545166,
+      "non_target_conditional_tv": 0.08309786021709442,
+      "kl": 0.02120203524827957
+    },
+    {
+      "layer": 3,
+      "alpha": -4,
+      "hidden_l2_change": 4.0,
+      "hidden_cosine": 0.952856183052063,
+      "logits_rms_change": 0.18115311861038208,
+      "probability_total_variation": 0.07319312542676926,
+      "style_probe_probability": 0.009076529182493687,
+      "non_target_conditional_tv": 0.07331763207912445,
+      "kl": 0.017245978116989136
+    },
+    {
+      "layer": 3,
+      "alpha": -2,
+      "hidden_l2_change": 2.0,
+      "hidden_cosine": 0.9872413873672485,
+      "logits_rms_change": 0.095464788377285,
+      "probability_total_variation": 0.039098404347896576,
+      "style_probe_probability": 0.06101905554533005,
+      "non_target_conditional_tv": 0.03917834162712097,
+      "kl": 0.004815234337002039
+    },
+    {
+      "layer": 3,
+      "alpha": -1,
+      "hidden_l2_change": 0.9999999403953552,
+      "hidden_cosine": 0.9967235326766968,
+      "logits_rms_change": 0.04867278039455414,
+      "probability_total_variation": 0.020054694265127182,
+      "style_probe_probability": 0.14107096195220947,
+      "non_target_conditional_tv": 0.020100153982639313,
+      "kl": 0.0012533845147117972
+    },
+    {
+      "layer": 3,
+      "alpha": 0,
+      "hidden_l2_change": 0.0,
+      "hidden_cosine": 1.0,
+      "logits_rms_change": 0.0,
+      "probability_total_variation": 0.0,
+      "style_probe_probability": 0.2760595381259918,
+      "non_target_conditional_tv": 0.0,
+      "kl": 0.0
+    },
+    {
+      "layer": 3,
+      "alpha": 1,
+      "hidden_l2_change": 0.9999999403953552,
+      "hidden_cosine": 0.9966424703598022,
+      "logits_rms_change": 0.049790531396865845,
+      "probability_total_variation": 0.02067149244248867,
+      "style_probe_probability": 0.4431341290473938,
+      "non_target_conditional_tv": 0.020722081884741783,
+      "kl": 0.001310996012762189
+    },
+    {
+      "layer": 3,
+      "alpha": 2,
+      "hidden_l2_change": 2.0,
+      "hidden_cosine": 0.9866071939468384,
+      "logits_rms_change": 0.09985332936048508,
+      "probability_total_variation": 0.041533611714839935,
+      "style_probe_probability": 0.6148462891578674,
+      "non_target_conditional_tv": 0.04164297878742218,
+      "kl": 0.005265503190457821
+    },
+    {
+      "layer": 3,
+      "alpha": 4,
+      "hidden_l2_change": 4.0,
+      "hidden_cosine": 0.948219895362854,
+      "logits_rms_change": 0.1975042223930359,
+      "probability_total_variation": 0.0820324718952179,
+      "style_probe_probability": 0.8921999931335449,
+      "non_target_conditional_tv": 0.08227531611919403,
+      "kl": 0.02050592005252838
+    }
+  ],
+  "baseline_restored": true,
+  "scope": "synthetic linear probe and untrained model"
+}

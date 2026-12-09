@@ -1,0 +1,30 @@
+{
+  "variant": "UD-Q3_K_XL",
+  "target_bytes": 30731718944,
+  "control_bytes": 30881001760,
+  "absolute_delta_bytes": 149282816,
+  "model_revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+  "files": [
+    {
+      "rfilename": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+      "blobId": "bd90e02d2d4e518a29f575f3fbc47898e43b6204",
+      "size": 19360743520,
+      "lfs": {
+        "sha256": "8f74f0d5a9dda914c5dc2046249002d529cdbb84155559514921779d68b61810",
+        "size": 19360743520,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+      "blobId": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+      "size": 11520258240,
+      "lfs": {
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240,
+        "pointerSize": 136
+      }
+    }
+  ],
+  "first_shard": "models/low_bit/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf"
+}

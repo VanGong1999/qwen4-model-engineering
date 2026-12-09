@@ -1,0 +1,13 @@
+{
+  "first_shard_elements": 35896231808,
+  "main_trunk_elements": 35037607040,
+  "second_shard_elements": 20480458752,
+  "main_total_including_ple_and_mtp": 56376690560,
+  "mtp_block_elements": 858624768,
+  "ple_tensor": "per_layer_token_embd.weight",
+  "ple_shape": [
+    128,
+    160003584
+  ],
+  "ple_quantization": "IQ4_NL"
+}

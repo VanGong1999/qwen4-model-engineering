@@ -1,0 +1,161 @@
+{
+  "tokens": [
+    [
+      56,
+      121,
+      96,
+      79,
+      119,
+      79,
+      9,
+      51,
+      59,
+      99,
+      94,
+      12
+    ],
+    [
+      19,
+      103,
+      51,
+      48,
+      23,
+      76,
+      36,
+      58,
+      28,
+      117,
+      84,
+      57
+    ]
+  ],
+  "parameters": 152448,
+  "logits_shape": [
+    2,
+    12,
+    128
+  ],
+  "greedy_token": 102,
+  "observation_shapes": {
+    "token_embedding": [
+      2,
+      12,
+      64
+    ],
+    "embedding": [
+      2,
+      12,
+      64
+    ],
+    "blocks.0.resid_pre": [
+      2,
+      12,
+      64
+    ],
+    "blocks.0.attention": [
+      2,
+      12,
+      64
+    ],
+    "blocks.0.resid_mid": [
+      2,
+      12,
+      64
+    ],
+    "blocks.0.mlp": [
+      2,
+      12,
+      64
+    ],
+    "blocks.0.resid_post": [
+      2,
+      12,
+      64
+    ],
+    "blocks.1.resid_pre": [
+      2,
+      12,
+      64
+    ],
+    "blocks.1.attention": [
+      2,
+      12,
+      64
+    ],
+    "blocks.1.resid_mid": [
+      2,
+      12,
+      64
+    ],
+    "blocks.1.mlp": [
+      2,
+      12,
+      64
+    ],
+    "blocks.1.resid_post": [
+      2,
+      12,
+      64
+    ],
+    "blocks.2.resid_pre": [
+      2,
+      12,
+      64
+    ],
+    "blocks.2.attention": [
+      2,
+      12,
+      64
+    ],
+    "blocks.2.resid_mid": [
+      2,
+      12,
+      64
+    ],
+    "blocks.2.mlp": [
+      2,
+      12,
+      64
+    ],
+    "blocks.2.resid_post": [
+      2,
+      12,
+      64
+    ],
+    "blocks.3.resid_pre": [
+      2,
+      12,
+      64
+    ],
+    "blocks.3.attention": [
+      2,
+      12,
+      64
+    ],
+    "blocks.3.resid_mid": [
+      2,
+      12,
+      64
+    ],
+    "blocks.3.mlp": [
+      2,
+      12,
+      64
+    ],
+    "blocks.3.resid_post": [
+      2,
+      12,
+      64
+    ],
+    "norm": [
+      2,
+      12,
+      64
+    ],
+    "logits": [
+      2,
+      12,
+      128
+    ]
+  }
+}

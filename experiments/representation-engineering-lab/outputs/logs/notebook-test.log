@@ -1,0 +1,9 @@
+torch.Size([2, 12, 128]) torch.Size([2, 64]) True
+(tensor([3.5000, 3.5000]), tensor([-0.5000,  0.5000]))
+[(8, 56.88), (32, 35.97), (128, 20.38), (512, 10.58)]
+0.0 0.016961432993412018
+{'trial': 24, 'alpha': 1.6, 'mix': 1.0, 'style_probability': 0.34096138796315745, 'kl': 0.18139974971101958, 'non_target_tv': 0.08851574561362296, 'pareto': True, 'feasible': True} {'style_probability': 0.33764109532773395, 'kl': 0.1793012237713132, 'non_target_tv': 0.09133601312249855}
+4 torch.Size([2, 32])
+8 torch.Size([2, 32])
+{'reference': [1, 1, 1, 1], 'pruned': [0, 0, 1, 1], 'reference_pass': 4, 'pruned_pass': 2, 'n': 4, 'paired_delta': -0.5, 'paired_percentile95': [-1.0, 0.0], 'draws': 4000}
+5 code cells executed.

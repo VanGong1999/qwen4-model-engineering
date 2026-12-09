@@ -1,0 +1,407 @@
+{
+  "trials": [
+    {
+      "trial": 0,
+      "alpha": 0.0,
+      "mix": 0.0,
+      "style_probability": 0.15955153072350378,
+      "kl": 0.0,
+      "non_target_tv": 0.0,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 1,
+      "alpha": 0.0,
+      "mix": 0.25,
+      "style_probability": 0.15955153072350378,
+      "kl": 0.0,
+      "non_target_tv": 0.0,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 2,
+      "alpha": 0.0,
+      "mix": 0.5,
+      "style_probability": 0.15955153072350378,
+      "kl": 0.0,
+      "non_target_tv": 0.0,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 3,
+      "alpha": 0.0,
+      "mix": 0.75,
+      "style_probability": 0.15955153072350378,
+      "kl": 0.0,
+      "non_target_tv": 0.0,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 4,
+      "alpha": 0.0,
+      "mix": 1.0,
+      "style_probability": 0.15955153072350378,
+      "kl": 0.0,
+      "non_target_tv": 0.0,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 5,
+      "alpha": 0.3,
+      "mix": 0.0,
+      "style_probability": 0.20270864870679964,
+      "kl": 0.019776902019844236,
+      "non_target_tv": 0.06201614935626152,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 6,
+      "alpha": 0.3,
+      "mix": 0.25,
+      "style_probability": 0.19946653767014363,
+      "kl": 0.01449591103233983,
+      "non_target_tv": 0.044869973046009176,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 7,
+      "alpha": 0.3,
+      "mix": 0.5,
+      "style_probability": 0.19603839587789473,
+      "kl": 0.010520900622978911,
+      "non_target_tv": 0.030994837616589634,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 8,
+      "alpha": 0.3,
+      "mix": 0.75,
+      "style_probability": 0.19243250968516057,
+      "kl": 0.007868773015839995,
+      "non_target_tv": 0.02233156066556787,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 9,
+      "alpha": 0.3,
+      "mix": 1.0,
+      "style_probability": 0.18865813851997856,
+      "kl": 0.006554444031617657,
+      "non_target_tv": 0.01719978486461071,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 10,
+      "alpha": 0.6,
+      "mix": 0.0,
+      "style_probability": 0.24833441574627624,
+      "kl": 0.07770173057706019,
+      "non_target_tv": 0.12277287586721031,
+      "pareto": false,
+      "feasible": false
+    },
+    {
+      "trial": 11,
+      "alpha": 0.6,
+      "mix": 0.25,
+      "style_probability": 0.2427008626724703,
+      "kl": 0.05719039719418743,
+      "non_target_tv": 0.08941067724169345,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 12,
+      "alpha": 0.6,
+      "mix": 0.5,
+      "style_probability": 0.23611786517497657,
+      "kl": 0.041594710653570656,
+      "non_target_tv": 0.061909360886640764,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 13,
+      "alpha": 0.6,
+      "mix": 0.75,
+      "style_probability": 0.228631107513572,
+      "kl": 0.031099227563213108,
+      "non_target_tv": 0.044544005715588385,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 14,
+      "alpha": 0.6,
+      "mix": 1.0,
+      "style_probability": 0.22030559935395302,
+      "kl": 0.02586261254647268,
+      "non_target_tv": 0.034076764315147445,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 15,
+      "alpha": 1.0,
+      "mix": 0.0,
+      "style_probability": 0.30934278364458917,
+      "kl": 0.2083063819996659,
+      "non_target_tv": 0.2004315549635757,
+      "pareto": false,
+      "feasible": false
+    },
+    {
+      "trial": 16,
+      "alpha": 1.0,
+      "mix": 0.25,
+      "style_probability": 0.3031689799279264,
+      "kl": 0.1547965968291186,
+      "non_target_tv": 0.1483286707743583,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 17,
+      "alpha": 1.0,
+      "mix": 0.5,
+      "style_probability": 0.29382884485765726,
+      "kl": 0.11331302755503365,
+      "non_target_tv": 0.10276958474027363,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 18,
+      "alpha": 1.0,
+      "mix": 0.75,
+      "style_probability": 0.2813586251002137,
+      "kl": 0.08489421774595159,
+      "non_target_tv": 0.07383270313371991,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 19,
+      "alpha": 1.0,
+      "mix": 1.0,
+      "style_probability": 0.26595934557524653,
+      "kl": 0.07045777989821006,
+      "non_target_tv": 0.05604703401068258,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 20,
+      "alpha": 1.6,
+      "mix": 0.0,
+      "style_probability": 0.3935751295712411,
+      "kl": 0.49642040407690846,
+      "non_target_tv": 0.30748130165013826,
+      "pareto": false,
+      "feasible": false
+    },
+    {
+      "trial": 21,
+      "alpha": 1.6,
+      "mix": 0.25,
+      "style_probability": 0.3936892296496432,
+      "kl": 0.3762721472399953,
+      "non_target_tv": 0.2347258206557731,
+      "pareto": false,
+      "feasible": false
+    },
+    {
+      "trial": 22,
+      "alpha": 1.6,
+      "mix": 0.5,
+      "style_probability": 0.3852594007545782,
+      "kl": 0.27976807840476864,
+      "non_target_tv": 0.16323899404173658,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 23,
+      "alpha": 1.6,
+      "mix": 0.75,
+      "style_probability": 0.36739553368660277,
+      "kl": 0.21121206454579744,
+      "non_target_tv": 0.11668655078706493,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 24,
+      "alpha": 1.6,
+      "mix": 1.0,
+      "style_probability": 0.34010660378895824,
+      "kl": 0.17485128639992928,
+      "non_target_tv": 0.08801074690201156,
+      "pareto": true,
+      "feasible": true
+    },
+    {
+      "trial": 25,
+      "alpha": 2.3,
+      "mix": 0.0,
+      "style_probability": 0.4744582237040593,
+      "kl": 0.9294048326360626,
+      "non_target_tv": 0.4168999716123886,
+      "pareto": false,
+      "feasible": false
+    },
+    {
+      "trial": 26,
+      "alpha": 2.3,
+      "mix": 0.25,
+      "style_probability": 0.4903482933316902,
+      "kl": 0.7226412920757505,
+      "non_target_tv": 0.3301960881587028,
+      "pareto": false,
+      "feasible": false
+    },
+    {
+      "trial": 27,
+      "alpha": 2.3,
+      "mix": 0.5,
+      "style_probability": 0.49105370527483894,
+      "kl": 0.5498271922520857,
+      "non_target_tv": 0.23173635773975199,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 28,
+      "alpha": 2.3,
+      "mix": 0.75,
+      "style_probability": 0.4721662185294399,
+      "kl": 0.4209391497437463,
+      "non_target_tv": 0.16437390317138748,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 29,
+      "alpha": 2.3,
+      "mix": 1.0,
+      "style_probability": 0.4312208134212912,
+      "kl": 0.34780187554959346,
+      "non_target_tv": 0.12415422694498657,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 30,
+      "alpha": 3.2,
+      "mix": 0.0,
+      "style_probability": 0.5528602121680538,
+      "kl": 1.5751842115957835,
+      "non_target_tv": 0.5286037741881798,
+      "pareto": false,
+      "feasible": false
+    },
+    {
+      "trial": 31,
+      "alpha": 3.2,
+      "mix": 0.25,
+      "style_probability": 0.5935243580818528,
+      "kl": 1.2619132282319916,
+      "non_target_tv": 0.4384773425244812,
+      "pareto": false,
+      "feasible": false
+    },
+    {
+      "trial": 32,
+      "alpha": 3.2,
+      "mix": 0.5,
+      "style_probability": 0.6133094949030004,
+      "kl": 0.9900650192219436,
+      "non_target_tv": 0.31450220631868586,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 33,
+      "alpha": 3.2,
+      "mix": 0.75,
+      "style_probability": 0.6013742616877328,
+      "kl": 0.7748279309831071,
+      "non_target_tv": 0.2209154670949415,
+      "pareto": true,
+      "feasible": false
+    },
+    {
+      "trial": 34,
+      "alpha": 3.2,
+      "mix": 1.0,
+      "style_probability": 0.5473087572234991,
+      "kl": 0.6399606803680755,
+      "non_target_tv": 0.1699266360108782,
+      "pareto": true,
+      "feasible": false
+    }
+  ],
+  "pareto_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    22,
+    23,
+    24,
+    27,
+    28,
+    29,
+    32,
+    33,
+    34
+  ],
+  "constraints": {
+    "kl_max": 0.2,
+    "non_target_tv_max": 0.1
+  },
+  "selected": {
+    "trial": 24,
+    "alpha": 1.6,
+    "mix": 1.0,
+    "style_probability": 0.34010660378895824,
+    "kl": 0.17485128639992928,
+    "non_target_tv": 0.08801074690201156,
+    "pareto": true,
+    "feasible": true
+  },
+  "held_out": {
+    "style_probability": 0.3593134099851168,
+    "kl": 0.18599898663797865,
+    "non_target_tv": 0.08928539270323156
+  },
+  "held_out_baseline": {
+    "style_probability": 0.1690709298389292,
+    "kl": 0.0,
+    "non_target_tv": 0.0
+  }
+}

@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>专家选择</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/structured-output-lite/reports/expert_selection.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">GGUF 剪枝</p><h1>专家选择</h1>
+<article><h2 id="专家选择">专家选择</h2>
+<p>224E 用于工程加载验证。192E 使用两个匹配专家数的方案，分别比较混合校准和任务权重。</p>
+<p>专家索引按源索引升序排列，文件中记录源索引、目标索引和评分。MTP 层标记固定前缀，评分为 null。</p>
+<div class="table-scroll"><table><thead><tr><th>每层保留专家</th><th>混合 split-half 中位重合率</th><th>专项 split-half 中位重合率</th><th>混合与专项中位重合率</th></tr></thead><tbody>
+<tr><td>224</td><td>97.8%</td><td>98.2%</td><td>99.1%</td></tr>
+<tr><td>192</td><td>96.4%</td><td>96.4%</td><td>97.4%</td></tr>
+</tbody></table></div>
+<p>不同评分算法的逐层保留集合重合率记录在 <code>expert_coverage.json</code>。</p></article></main></body></html>

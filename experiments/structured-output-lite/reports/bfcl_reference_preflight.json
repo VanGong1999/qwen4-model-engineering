@@ -1,0 +1,8 @@
+{
+  "samples": 64,
+  "status": {
+    "witness_accepted": 64
+  },
+  "bounded_search_limit_per_sample": 512,
+  "no_witness_ids": []
+}

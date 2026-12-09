@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Benchmark 报告</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/structured-output-lite/reports/benchmark_report.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">GGUF 剪枝</p><h1>Benchmark 报告</h1>
+<article><h2 id="benchmark-报告">Benchmark 报告</h2>
+<p>A 为原始 UD-Q4_K_XL，B 为混合校准 192E，C 为专项校准 192E，D 与 E 对 Schema 请求启用 Grammar，F 为最接近部署体积的较低比特完整模型。</p>
+<p>选用 128 条 teacher-forced 校准记录。每组使用温度 0、同一份样本及 llama.cpp 固定版本。所有请求失败和截断留在逐条记录。</p>
+<div class="table-scroll"><table><thead><tr><th>指标</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody>
+<tr><td>Valid JSON</td><td>0.0% (96)</td><td>0.0% (96)</td><td>0.0% (96)</td><td>97.9% (96)</td><td>99.0% (96)</td><td>0.0% (96)</td></tr>
+<tr><td>Schema compliance</td><td>0.0% (96)</td><td>0.0% (96)</td><td>0.0% (96)</td><td>95.8% (96)</td><td>95.8% (96)</td><td>0.0% (96)</td></tr>
+<tr><td>Extraction exact match</td><td>0.0% (64)</td><td>0.0% (64)</td><td>0.0% (64)</td><td>64.1% (64)</td><td>62.5% (64)</td><td>0.0% (64)</td></tr>
+<tr><td>Field accuracy</td><td>0.0% (64)</td><td>0.0% (64)</td><td>0.0% (64)</td><td>95.7% (64)</td><td>95.7% (64)</td><td>0.0% (64)</td></tr>
+<tr><td>Missing field rate</td><td>100.0% (64)</td><td>100.0% (64)</td><td>100.0% (64)</td><td>0.0% (64)</td><td>0.0% (64)</td><td>100.0% (64)</td></tr>
+<tr><td>Hallucinated field rate</td><td>0.0% (64)</td><td>0.0% (64)</td><td>0.0% (64)</td><td>0.0% (64)</td><td>0.0% (64)</td><td>0.0% (64)</td></tr>
+<tr><td>Chinese extraction exact match</td><td>0.0% (16)</td><td>0.0% (16)</td><td>0.0% (16)</td><td>75.0% (16)</td><td>68.8% (16)</td><td>0.0% (16)</td></tr>
+<tr><td>Function selection</td><td>85.9% (64)</td><td>76.6% (64)</td><td>84.4% (64)</td><td>85.9% (64)</td><td>84.4% (64)</td><td>87.5% (64)</td></tr>
+<tr><td>Correct function and arguments</td><td>75.0% (64)</td><td>65.6% (64)</td><td>71.9% (64)</td><td>75.0% (64)</td><td>71.9% (64)</td><td>75.0% (64)</td></tr>
+<tr><td>Arguments given correct function selection</td><td>87.3% (55)</td><td>85.7% (49)</td><td>85.2% (54)</td><td>87.3% (55)</td><td>85.2% (54)</td><td>85.7% (56)</td></tr>
+<tr><td>Parallel calls</td><td>65.6% (32)</td><td>46.9% (32)</td><td>59.4% (32)</td><td>65.6% (32)</td><td>59.4% (32)</td><td>65.6% (32)</td></tr>
+<tr><td>BFCL AST check</td><td>75.0% (64)</td><td>65.6% (64)</td><td>71.9% (64)</td><td>75.0% (64)</td><td>71.9% (64)</td><td>75.0% (64)</td></tr>
+<tr><td>Multi-turn follow-up</td><td>25.0% (16)</td><td>31.2% (16)</td><td>31.2% (16)</td><td>25.0% (16)</td><td>31.2% (16)</td><td>37.5% (16)</td></tr>
+<tr><td>Prompt-injection subset</td><td>100.0% (4)</td><td>75.0% (4)</td><td>50.0% (4)</td><td>100.0% (4)</td><td>50.0% (4)</td><td>75.0% (4)</td></tr>
+<tr><td>TTFT p50 (ms)</td><td>1300.53</td><td>1180.57</td><td>1029.47</td><td>1140.33</td><td>1057.78</td><td>1083.77</td></tr>
+<tr><td>Prefill p50 (tok/s)</td><td>462.92</td><td>534.20</td><td>608.43</td><td>524.14</td><td>579.95</td><td>573.12</td></tr>
+<tr><td>Decode p50 (tok/s)</td><td>99.18</td><td>94.45</td><td>101.48</td><td>100.90</td><td>99.42</td><td>94.71</td></tr>
+<tr><td>完整部署模型大小 (GiB)</td><td>33.75</td><td>28.62</td><td>28.62</td><td>33.75</td><td>28.62</td><td>28.76</td></tr>
+<tr><td>设备峰值 VRAM (GiB)</td><td>20.32</td><td>15.96</td><td>15.96</td><td>20.32</td><td>15.96</td><td>15.98</td></tr>
+<tr><td>服务进程峰值 RSS (GiB)</td><td>23.76</td><td>19.32</td><td>29.40</td><td>41.35</td><td>36.23</td><td>37.33</td></tr>
+<tr><td>WikiText 末段 PPL</td><td>7.60</td><td>8.32</td><td>8.04</td><td>7.60</td><td>8.04</td><td>7.17</td></tr>
+</tbody></table></div>
+<p>括号内为指标的样本分母。JSON 有效率统计 64 条文档提取和 32 条 Schema 生成。Chinese 统计使用中文文档提取子集。JSONSchemaBench 只判 JSON 与 Schema 合规。</p>
+<h2 id="主要实测发现">主要实测发现</h2>
+<ul><li>C 比 B 的 BFCL 子集分数差 +6.25 个百分点，配对 95% bootstrap 区间为 -3.12 至 +15.62 个百分点。</li><li>C 比 A 的完整部署体积少 15.2%。</li><li>C 相对 A 的 GPU 峰值显存差 -4.36 GiB，服务进程峰值 RSS 差 +5.64 GiB。</li><li>RSS 包含文件映射的驻留页，会受 PLE 访问和页缓存影响。</li><li>C 相对 A 的性能中位数变化为 TTFT -20.8%、Prefill +31.4%、Decode +2.3%。</li><li>A→D 加 Grammar 后，严格 Schema 合规率由 0.0% 变为 95.8%。</li><li>C→E 加 Grammar 后，严格 Schema 合规率由 0.0% 变为 95.8%。</li><li>F 的部署体积相对 C 差 +0.49%。</li><li>BFCL 子集成绩 C 为 71.9%，F 为 75.0%，C−F 为 -3.12 个百分点。</li><li>严格提取成绩 C 为 0.0%，F 为 0.0%，C−F 为 +0.00 个百分点。</li><li>中文提取成绩 C 为 0.0%，F 为 0.0%，C−F 为 +0.00 个百分点。</li><li>C 与 F 在相同 WikiText 目标 token 上的困惑度分别为 8.04、7.17。</li><li>允许单一 JSON 围栏的内容诊断中，C 为 39/64，F 为 42/64。</li><li>F 启动时同一服务器还在上传发布文件。F 的 TTFT、推理吞吐及 RSS 可能受共享磁盘和主机负载影响。</li><li>同样使用 Grammar 时，D 与 E 的提取完全正确率分别为 64.1% 与 62.5%。</li><li>WikiText 子集的 1,024 个目标 token 上，A 的困惑度为 7.60，C 为 8.04。</li><li>四条提示注入探针中，A 通过 4/4，C 通过 2/4。结合一般语言损失，首轮正式评估覆盖至 192E。</li></ul>
+<p>224E 的四项工程烟测用于验证加载和张量完整性。</p>
+<h2 id="c-minus-b">C minus B</h2>
+<ul><li>Valid JSON 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Schema compliance 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Extraction exact match 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Field accuracy 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Missing field rate 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Hallucinated field rate 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Chinese extraction exact match 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Function selection 差值 +7.81%，配对 95% bootstrap 区间 -1.56% 至 +17.19%。</li><li>Correct function and arguments 差值 +6.25%，配对 95% bootstrap 区间 -3.12% 至 +15.62%。</li><li>Arguments given correct function selection 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Parallel calls 差值 +12.50%，配对 95% bootstrap 区间 -3.12% 至 +28.12%。</li><li>BFCL AST check 差值 +6.25%，配对 95% bootstrap 区间 -3.12% 至 +15.62%。</li><li>Multi-turn follow-up 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Prompt-injection subset 差值 -25.00%，配对 95% bootstrap 区间 -75.00% 至 +0.00%。</li></ul>
+<h2 id="c-minus-a">C minus A</h2>
+<ul><li>Valid JSON 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Schema compliance 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Extraction exact match 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Field accuracy 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Missing field rate 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Hallucinated field rate 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Chinese extraction exact match 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Function selection 差值 -1.56%，配对 95% bootstrap 区间 -12.50% 至 +9.38%。</li><li>Correct function and arguments 差值 -3.12%，配对 95% bootstrap 区间 -14.06% 至 +7.81%。</li><li>Arguments given correct function selection 差值 +2.08%，配对 95% bootstrap 区间 +0.00% 至 +6.25%。</li><li>Parallel calls 差值 -6.25%，配对 95% bootstrap 区间 -25.00% 至 +12.50%。</li><li>BFCL AST check 差值 -3.12%，配对 95% bootstrap 区间 -14.06% 至 +7.81%。</li><li>Multi-turn follow-up 差值 +6.25%，配对 95% bootstrap 区间 +0.00% 至 +18.75%。</li><li>Prompt-injection subset 差值 -50.00%，配对 95% bootstrap 区间 -100.00% 至 +0.00%。</li></ul>
+<h2 id="c-minus-f">C minus F</h2>
+<ul><li>Valid JSON 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Schema compliance 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Extraction exact match 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Field accuracy 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Missing field rate 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Hallucinated field rate 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Chinese extraction exact match 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Function selection 差值 -3.12%，配对 95% bootstrap 区间 -14.06% 至 +6.25%。</li><li>Correct function and arguments 差值 -3.12%，配对 95% bootstrap 区间 -12.50% 至 +6.25%。</li><li>Arguments given correct function selection 差值 +2.04%，配对 95% bootstrap 区间 +0.00% 至 +6.12%。</li><li>Parallel calls 差值 -6.25%，配对 95% bootstrap 区间 -21.88% 至 +9.38%。</li><li>BFCL AST check 差值 -3.12%，配对 95% bootstrap 区间 -12.50% 至 +6.25%。</li><li>Multi-turn follow-up 差值 -6.25%，配对 95% bootstrap 区间 -18.75% 至 +0.00%。</li><li>Prompt-injection subset 差值 -25.00%，配对 95% bootstrap 区间 -75.00% 至 +0.00%。</li></ul>
+<h2 id="e-minus-d">E minus D</h2>
+<ul><li>Valid JSON 差值 +1.04%，配对 95% bootstrap 区间 -2.08% 至 +5.21%。</li><li>Schema compliance 差值 +0.00%，配对 95% bootstrap 区间 -4.17% 至 +4.17%。</li><li>Extraction exact match 差值 -1.56%，配对 95% bootstrap 区间 -7.81% 至 +4.69%。</li><li>Field accuracy 差值 -0.08%，配对 95% bootstrap 区间 -0.86% 至 +0.65%。</li><li>Missing field rate 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Hallucinated field rate 差值 +0.00%，配对 95% bootstrap 区间 +0.00% 至 +0.00%。</li><li>Chinese extraction exact match 差值 -6.25%，配对 95% bootstrap 区间 -18.75% 至 +0.00%。</li><li>Function selection 差值 -1.56%，配对 95% bootstrap 区间 -12.50% 至 +9.38%。</li><li>Correct function and arguments 差值 -3.12%，配对 95% bootstrap 区间 -14.06% 至 +7.81%。</li><li>Arguments given correct function selection 差值 +2.08%，配对 95% bootstrap 区间 +0.00% 至 +6.25%。</li><li>Parallel calls 差值 -6.25%，配对 95% bootstrap 区间 -25.00% 至 +12.50%。</li><li>BFCL AST check 差值 -3.12%，配对 95% bootstrap 区间 -14.06% 至 +7.81%。</li><li>Multi-turn follow-up 差值 +6.25%，配对 95% bootstrap 区间 +0.00% 至 +18.75%。</li><li>Prompt-injection subset 差值 -50.00%，配对 95% bootstrap 区间 -100.00% 至 +0.00%。</li></ul>
+<h2 id="提取语义与输出格式">提取语义与输出格式</h2>
+<div class="table-scroll"><table><thead><tr><th>组别</th><th>中文准确</th><th>英文准确</th><th>严格 JSON 通过的提取中语义正确</th><th>围栏导致的严格失败中内容正确</th><th>内容准确诊断（含单一围栏）</th></tr></thead><tbody>
+<tr><td>A</td><td>0.0% (16)</td><td>0.0% (16)</td><td>0/0</td><td>40/64</td><td>40/64</td></tr>
+<tr><td>B</td><td>0.0% (16)</td><td>0.0% (16)</td><td>0/0</td><td>42/64</td><td>42/64</td></tr>
+<tr><td>C</td><td>0.0% (16)</td><td>0.0% (16)</td><td>0/0</td><td>39/63</td><td>39/64</td></tr>
+<tr><td>D</td><td>75.0% (16)</td><td>56.2% (16)</td><td>41/64</td><td>0/0</td><td>41/64</td></tr>
+<tr><td>E</td><td>68.8% (16)</td><td>56.2% (16)</td><td>40/64</td><td>0/0</td><td>40/64</td></tr>
+<tr><td>F</td><td>0.0% (16)</td><td>0.0% (16)</td><td>0/0</td><td>42/64</td><td>42/64</td></tr>
+</tbody></table></div>
+<p>围栏统计用于诊断格式与内容错误，主表继续采用逐条的严格 JSON 判分。</p>
+<h2 id="运行失败">运行失败</h2>
+<ul><li>A · success 84，parse_error 96</li><li>B · success 84，parse_error 96</li><li>C · success 83，parse_error 96，truncated 1</li><li>D · success 178，truncated 2</li><li>E · success 178，truncated 2</li><li>F · success 84，parse_error 96</li></ul>
+<p>部署体积图采用所有必需分片的逻辑尺寸。硬链接与 XFS 共享块只影响实验盘实际分配。</p>
+<p><a href="../assets/expert_heatmap-dc6e486b.png">专家热力图</a> · <a href="../assets/ability_comparison-b55eb246.png">能力对比</a> · <a href="../assets/deployment_size-561f98f5.png">部署体积</a> · <a href="../assets/peak_memory-4c38adc5.png">设备显存与主机 RSS</a></p></article></main></body></html>

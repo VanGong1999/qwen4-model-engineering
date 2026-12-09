@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Softmax、Entropy 和 KL Divergence</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/07-kl-divergence.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>Softmax、Entropy 和 KL Divergence</h1>
+<article><h2 id="softmaxentropy-和-kl-divergence">Softmax、Entropy 和 KL Divergence</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>推导交叉熵与 KL，明确顺序、Temperature 和数值稳定性。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>即便 argmax 一致，概率仍可能漂移。KL 提供任务评分以外的分布诊断。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>Softmax 将 logits 映射到概率单纯形。Entropy 是用原分布编码，Cross Entropy 用候选编码原分布。二者相减是 KL。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>pᵢ=exp(zᵢ/T)/Σexp(zⱼ/T)；H(P)=−Σpᵢlog pᵢ；H(P,Q)=−Σpᵢlog qᵢ；KL(P‖Q)=Σpᵢ(log pᵢ−log qᵢ)。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>z 为 logits，T&gt;0，pᵢ/qᵢ 是同一类别概率。自然对数下单位为 nats，交换 P/Q 会换加权分布。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>P=(.5,.5)，Q=(.75,.25)。H(P)≈.693，H(P,Q)≈.837，KL(P‖Q)≈.144，KL(Q‖P)≈.131。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>单次 logits [4]，沿类别求和为标量；批量 [B,T,V] 得 [B,T]。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>log_softmax 避免先 softmax 后 log 的下溢。实用系统可逐 token 汇总，避免保存所有词表输出。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/model.py">模型与 Hook</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/geometry.py">数学函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/evaluation.py">评估函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">完整实验模块</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">可运行入口</a></p>
+<p>当前实验函数的完整实现如下，依赖由上方完整模块导入。</p>
+<pre><code>def kl_study():
+    reference = torch.tensor([0.5, 0.0, 0.2, -0.3], dtype=torch.float64)
+    axis = torch.tensor([1., -1., 0.2, 0.], dtype=reference.dtype)
+    rows = []
+    for t in (0.5, 1.0, 2.0, 4.0):
+        for alpha in (0., 0.1, 0.25, 0.5, 1., 2., 4.):
+            changed = reference + alpha * axis
+            p, q = (reference / t).softmax(-1), (changed / t).softmax(-1)
+            rows.append({&quot;temperature&quot;:t, &quot;alpha&quot;:alpha,
+                         &quot;p&quot;:p.tolist(), &quot;q&quot;:q.tolist(), &quot;style_probability&quot;:q[0].item(),
+                         &quot;entropy&quot;:-(p * (reference/t).log_softmax(-1)).sum().item(),
+                         &quot;cross_entropy&quot;:-(p * (changed/t).log_softmax(-1)).sum().item(),
+                         &quot;kl_forward&quot;:kl_logits(reference, changed, t).item(),
+                         &quot;kl_reverse&quot;:kl_logits(changed, reference, t).item()})
+    return {&quot;distribution_sweep&quot;: rows, &quot;base_logits&quot;: reference.tolist()}</code></pre>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>在相同温度下为基准及干预计算概率，扫描 α×T，记录双向 KL、H、交叉熵、目标概率。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<pre><code>bash experiments/run_mac.sh</code></pre>
+<p>该命令复跑十组。当前章节读取 outputs/metrics/07.json。远端运行参数见 <a href="representation-readme.html">README</a>。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<p>Mac M4 CPU · PyTorch 2.8.0 · seed 20261209。<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/07.json">Mac CPU JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/07.json">RTX 4090 JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">CPU 日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">CUDA 日志</a></p>
+<div class="table-scroll"><table><thead><tr><th>T</th><th>α</th><th>Entropy</th><th>Cross Entropy</th><th>KL 正向</th><th>KL 反向</th><th>目标概率</th></tr></thead><tbody>
+<tr><td>0.5</td><td>0</td><td>1.2323</td><td>1.2323</td><td>0</td><td>0</td><td>0.47201</td></tr>
+<tr><td>0.5</td><td>0.1</td><td>1.2323</td><td>1.2426</td><td>0.010254</td><td>0.0098313</td><td>0.53204</td></tr>
+<tr><td>0.5</td><td>2</td><td>1.2323</td><td>3.1067</td><td>1.8744</td><td>0.63976</td><td>0.97448</td></tr>
+<tr><td>0.5</td><td>4</td><td>1.2323</td><td>5.6811</td><td>4.4488</td><td>0.7434</td><td>0.99902</td></tr>
+<tr><td>1</td><td>0</td><td>1.3449</td><td>1.3449</td><td>0</td><td>0</td><td>0.35757</td></tr>
+<tr><td>1</td><td>0.1</td><td>1.3449</td><td>1.3476</td><td>0.002706</td><td>0.0026731</td><td>0.38655</td></tr>
+<tr><td>1</td><td>2</td><td>1.3449</td><td>2.1292</td><td>0.7843</td><td>0.4965</td><td>0.81867</td></tr>
+<tr><td>1</td><td>4</td><td>1.3449</td><td>3.5797</td><td>2.2348</td><td>0.86423</td><td>0.96281</td></tr>
+<tr><td>2</td><td>0</td><td>1.3757</td><td>1.3757</td><td>0</td><td>0</td><td>0.30213</td></tr>
+<tr><td>2</td><td>0.1</td><td>1.3757</td><td>1.3764</td><td>0.00066449</td><td>0.00066178</td><td>0.31553</td></tr>
+<tr><td>2</td><td>2</td><td>1.3757</td><td>1.6132</td><td>0.23742</td><td>0.20273</td><td>0.57513</td></tr>
+<tr><td>2</td><td>4</td><td>1.3757</td><td>2.187</td><td>0.81131</td><td>0.54708</td><td>0.78201</td></tr>
+<tr><td>4</td><td>0</td><td>1.3836</td><td>1.3836</td><td>0</td><td>0</td><td>0.27556</td></tr>
+<tr><td>4</td><td>0.1</td><td>1.3836</td><td>1.3838</td><td>0.00016287</td><td>0.0001626</td><td>0.2819</td></tr>
+<tr><td>4</td><td>2</td><td>1.3836</td><td>1.4462</td><td>0.062573</td><td>0.059341</td><td>0.40931</td></tr>
+<tr><td>4</td><td>4</td><td>1.3836</td><td>1.6196</td><td>0.23594</td><td>0.20515</td><td>0.54422</td></tr>
+</tbody></table></div>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/07-kl-divergence-d0e8929f.png" alt="本节实测图" loading="lazy"></p>
+<p><a href="../assets/07-kl-divergence-f5f45bb5.svg">SVG 原图</a></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>分别比较 α=0、小扰动、大扰动与同强度下不同 T。平均低 KL 可能掩盖稀有事件和未纳入的数据。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>混淆库函数所需的 log probability 顺序。用 KL 一项推断完整语言能力，忽略自回归轨迹偏离。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>真实模型要结合任务、域、位置、生成质量与可信区间，多观察长尾和回归。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>评估 GGUF 量化可同期记录逐 token KL、任务指标及 TTFT/Decode。性能取决于计算 kernel 和设备。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<p>KL 为何不对称？P‖Q 由 P 给事件加权，Q‖P 由 Q 加权，放大的是不同错误。</p>
+<h2 id="19-练习">19 练习</h2>
+<p>为 logits 每项加同一常数，验证 Softmax 不变。比较 α=.1 与 4 是否只影响一个 token。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>先固定分布与计量轴，用日志空间避免下溢，并配合任务评估。</p></article></main></body></html>

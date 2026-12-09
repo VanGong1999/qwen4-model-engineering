@@ -1,0 +1,5 @@
+# Reuse the existing interpreter and PyTorch installation.
+torch>=2.7
+numpy>=1.26
+matplotlib>=3.8
+pytest>=8

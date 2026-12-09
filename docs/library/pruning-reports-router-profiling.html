@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Router Profiling</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/structured-output-lite/reports/router_profiling.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">GGUF 剪枝</p><h1>Router Profiling</h1>
+<article><h2 id="router-profiling">Router Profiling</h2>
+<p>原生 chat template 配合 teacher-forced 前向。每个主干层验证专家选中次数为实际 token 数乘以 Top-K。</p>
+<p>按任务、输入与参考输出 token、split-half 累计。路由质量采用最终归一化权重。</p>
+<div class="table-scroll"><table><thead><tr><th>阶段</th><th>输入 token</th><th>参考输出 token</th><th>层覆盖率中位数</th><th>层覆盖率最小值</th></tr></thead><tbody>
+<tr><td>16</td><td>11,447</td><td>1,835</td><td>96.5%</td><td>92.2%</td></tr>
+<tr><td>64</td><td>43,658</td><td>6,400</td><td>98.8%</td><td>94.9%</td></tr>
+<tr><td>128</td><td>89,032</td><td>13,099</td><td>99.2%</td><td>96.9%</td></tr>
+</tbody></table></div>
+<p>专家内的 REAP 分数是归一化路由权重乘未聚合 Down 输出向量 L2 范数后，按选中次数取均值。</p>
+<p>最终采用 128 条校准。主候选以 Routing Mass 选专家。</p></article></main></body></html>

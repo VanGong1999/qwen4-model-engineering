@@ -1,0 +1,4 @@
+cuda
+2.7.1+cu128
+[('token_embedding', [2, 12, 64]), ('embedding', [2, 12, 64]), ('blocks.0.resid_pre', [2, 12, 64]), ('blocks.0.attention', [2, 12, 64]), ('blocks.0.resid_mid', [2, 12, 64]), ('blocks.0.mlp', [2, 12, 64]), ('blocks.0.resid_post', [2, 12, 64]), ('blocks.1.resid_pre', [2, 12, 64]), ('blocks.1.attention', [2, 12, 64]), ('blocks.1.resid_mid', [2, 12, 64]), ('blocks.1.mlp', [2, 12, 64]), ('blocks.1.resid_post', [2, 12, 64]), ('blocks.2.resid_pre', [2, 12, 64]), ('blocks.2.attention', [2, 12, 64]), ('blocks.2.resid_mid', [2, 12, 64]), ('blocks.2.mlp', [2, 12, 64]), ('blocks.2.resid_post', [2, 12, 64]), ('blocks.3.resid_pre', [2, 12, 64]), ('blocks.3.attention', [2, 12, 64]), ('blocks.3.resid_mid', [2, 12, 64]), ('blocks.3.mlp', [2, 12, 64]), ('blocks.3.resid_post', [2, 12, 64]), ('norm', [2, 12, 64]), ('logits', [2, 12, 128])]
+torch.Size([2, 12, 128]) True

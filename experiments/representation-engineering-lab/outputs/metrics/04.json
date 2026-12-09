@@ -1,0 +1,212 @@
+{
+  "checks": [
+    {
+      "dimensions": 2,
+      "dtype": "torch.float32",
+      "original_norm": 0.5577726364135742,
+      "parallel_norm": 0.011775464750826359,
+      "perpendicular_norm": 0.5576483011245728,
+      "orthogonality_error": 1.4901161193847656e-08,
+      "pythagoras_error": 2.9802322387695312e-08,
+      "symmetry_error": 0.0,
+      "idempotence_error": 8.940696716308594e-08,
+      "rank": 1,
+      "removed_rank": 1,
+      "selected_eigenvalues": [
+        -9.609433959667513e-08,
+        1.0
+      ],
+      "x": [
+        0.14940477907657623,
+        0.5373904705047607
+      ],
+      "direction": [
+        -0.957588255405426,
+        0.28814005851745605
+      ],
+      "parallel": [
+        -0.011276046745479107,
+        0.003392983227968216
+      ],
+      "perpendicular": [
+        0.1606808304786682,
+        0.5339974761009216
+      ]
+    },
+    {
+      "dimensions": 2,
+      "dtype": "torch.float64",
+      "original_norm": 0.5577726228090394,
+      "parallel_norm": 0.011775448172875874,
+      "perpendicular_norm": 0.5576483099370094,
+      "orthogonality_error": 0.0,
+      "pythagoras_error": 0.0,
+      "symmetry_error": 0.0,
+      "idempotence_error": 6.938893903907228e-17,
+      "rank": 1,
+      "removed_rank": 1,
+      "selected_eigenvalues": [
+        -8.410549093053867e-17,
+        1.0
+      ],
+      "x": [
+        0.1494047822671558,
+        0.5373904630629192
+      ],
+      "direction": [
+        -0.9575882779350963,
+        0.2881400526849694
+      ],
+      "parallel": [
+        -0.011276031137778184,
+        0.003392978256921581
+      ],
+      "perpendicular": [
+        0.160680813404934,
+        0.5339974848059976
+      ]
+    },
+    {
+      "dimensions": 3,
+      "dtype": "torch.float32",
+      "original_norm": 1.2623354196548462,
+      "parallel_norm": 0.3577924072742462,
+      "perpendicular_norm": 1.2105683088302612,
+      "orthogonality_error": 7.450580596923828e-09,
+      "pythagoras_error": 1.1920928955078125e-07,
+      "symmetry_error": 0.0,
+      "idempotence_error": 8.940696716308594e-08,
+      "rank": 2,
+      "removed_rank": 1,
+      "selected_eigenvalues": [
+        -8.181685018371354e-08,
+        1.0
+      ],
+      "x": [
+        -1.1708157062530518,
+        -0.36643797159194946,
+        -0.2973291277885437
+      ],
+      "direction": [
+        -0.21128030121326447,
+        -0.779654324054718,
+        0.589491069316864
+      ],
+      "parallel": [
+        -0.07559448480606079,
+        -0.2789543867111206,
+        0.2109154313802719
+      ],
+      "perpendicular": [
+        -1.0952212810516357,
+        -0.08748358488082886,
+        -0.5082445740699768
+      ]
+    },
+    {
+      "dimensions": 3,
+      "dtype": "torch.float64",
+      "original_norm": 1.2623354878988644,
+      "parallel_norm": 0.35779237985474954,
+      "perpendicular_norm": 1.2105682537249765,
+      "orthogonality_error": 5.551115123125783e-17,
+      "pythagoras_error": 4.440892098500626e-16,
+      "symmetry_error": 0.0,
+      "idempotence_error": 1.1102230246251565e-16,
+      "rank": 2,
+      "removed_rank": 1,
+      "selected_eigenvalues": [
+        -1.196705375251768e-16,
+        1.0
+      ],
+      "x": [
+        -1.1708157341023329,
+        -0.36643796750334856,
+        -0.2973291387659378
+      ],
+      "direction": [
+        -0.21128029873449675,
+        -0.7796543508735576,
+        0.5894910758701895
+      ],
+      "parallel": [
+        -0.07559448090063801,
+        -0.27895438566316005,
+        0.21091541493873178
+      ],
+      "perpendicular": [
+        -1.095221253201695,
+        -0.0874835818401885,
+        -0.5082445537046696
+      ]
+    },
+    {
+      "dimensions": 64,
+      "dtype": "torch.float32",
+      "original_norm": 6.530986785888672,
+      "parallel_norm": 0.33528369665145874,
+      "perpendicular_norm": 6.522374629974365,
+      "orthogonality_error": 1.4901161193847656e-08,
+      "pythagoras_error": 0.0,
+      "symmetry_error": 0.0,
+      "idempotence_error": 3.5762786865234375e-07,
+      "rank": 63,
+      "removed_rank": 1,
+      "selected_eigenvalues": [
+        -1.3304831725236e-07,
+        1.0000007152557373
+      ]
+    },
+    {
+      "dimensions": 64,
+      "dtype": "torch.float64",
+      "original_norm": 6.530986494561088,
+      "parallel_norm": 0.335283680691808,
+      "perpendicular_norm": 6.522374525094452,
+      "orthogonality_error": 1.1102230246251565e-16,
+      "pythagoras_error": 7.105427357601002e-15,
+      "symmetry_error": 0.0,
+      "idempotence_error": 5.551115123125783e-16,
+      "rank": 63,
+      "removed_rank": 1,
+      "selected_eigenvalues": [
+        1.726726736512899e-16,
+        1.0000000000000022
+      ]
+    },
+    {
+      "dimensions": 256,
+      "dtype": "torch.float32",
+      "original_norm": 15.089597702026367,
+      "parallel_norm": 1.7428148984909058,
+      "perpendicular_norm": 14.988614082336426,
+      "orthogonality_error": 5.960464477539063e-08,
+      "pythagoras_error": 1.52587890625e-05,
+      "symmetry_error": 0.0,
+      "idempotence_error": 8.940696716308594e-07,
+      "rank": 255,
+      "removed_rank": 1,
+      "selected_eigenvalues": [
+        1.6259522794825898e-07,
+        1.0000011920928955
+      ]
+    },
+    {
+      "dimensions": 256,
+      "dtype": "torch.float64",
+      "original_norm": 15.089597288860135,
+      "parallel_norm": 1.7428150468734984,
+      "perpendicular_norm": 14.988613746853526,
+      "orthogonality_error": 6.938893903907228e-16,
+      "pythagoras_error": 0.0,
+      "symmetry_error": 0.0,
+      "idempotence_error": 1.2212453270876722e-15,
+      "rank": 255,
+      "removed_rank": 1,
+      "selected_eigenvalues": [
+        -2.249491100230903e-16,
+        1.0000000000000022
+      ]
+    }
+  ]
+}

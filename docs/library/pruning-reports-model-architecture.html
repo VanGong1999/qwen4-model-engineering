@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>模型结构</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/structured-output-lite/reports/model_architecture.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">GGUF 剪枝</p><h1>模型结构</h1>
+<article><h2 id="模型结构">模型结构</h2>
+<div class="table-scroll"><table><thead><tr><th>项目</th><th>官方配置与基座 GGUF 头</th></tr></thead><tbody>
+<tr><td>模型家族</td><td>Qwen4-35B-A3B</td></tr>
+<tr><td>Transformers 文本架构</td><td><code>qwen4_moe_text</code></td></tr>
+<tr><td>GGUF 架构</td><td><code>qwen4exp</code></td></tr>
+<tr><td>主干层</td><td>40</td></tr>
+<tr><td>Attention</td><td>30 层 Gated DeltaNet，10 层 Qwen Sparse Attention</td></tr>
+<tr><td>Hidden size</td><td>2048</td></tr>
+<tr><td>路由专家</td><td>每层 256，激活 8</td></tr>
+<tr><td>Shared expert</td><td>每层 1，专家宽度 512</td></tr>
+<tr><td>路由专家隐藏宽度</td><td>512</td></tr>
+<tr><td>MTP</td><td>一层，随 UD-Q4_K_XL 第一片内嵌</td></tr>
+<tr><td>PLE</td><td>一张独立分片的 3-gram embedding 表</td></tr>
+<tr><td>上下文上限</td><td>配置为 1,048,576，首轮实验上下文设为 2048</td></tr>
+<tr><td>GGUF 头</td><td>第一片 911 个张量，第二片 1 个张量，32 字节对齐</td></tr>
+</tbody></table></div>
+<p>Qwen 公布主模型约 35B 参数，另有约 20B 的 n-gram embedding 和约 2B 的 MTP。Hugging Face 发布文章给出主干约 3.8B 活跃参数。精确 GGUF 元素数以文件的张量清单合计为准。MTP 对量化文件的影响包括第 41 个专家层及 <code>nextn.*</code> 投影。</p>
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json">官方配置</a> · <a href="https://huggingface.co/blog/qwen4">Hugging Face 发布文章</a></p>
+<h2 id="专家张量">专家张量</h2>
+<div class="table-scroll"><table><thead><tr><th>角色</th><th>GGML 维度</th><th>基座类型</th></tr></thead><tbody>
+<tr><td><code>ffn_gate_inp.weight</code></td><td><code>[2048, 256]</code></td><td>F32</td></tr>
+<tr><td><code>ffn_gate_exps.weight</code></td><td><code>[2048, 512, 256]</code></td><td>Q4_K 或 Q5_K</td></tr>
+<tr><td><code>ffn_up_exps.weight</code></td><td><code>[2048, 512, 256]</code></td><td>Q4_K 或 Q5_K</td></tr>
+<tr><td><code>ffn_down_exps.weight</code></td><td><code>[512, 2048, 256]</code></td><td>Q5_K 或 Q6_K</td></tr>
+<tr><td><code>ffn_gate_inp_shexp.weight</code></td><td><code>[2048]</code></td><td>F32</td></tr>
+</tbody></table></div>
+<p>GGUF 将专家存储在最外层维度。NumPy 的 mmap 视图把该维度放在 axis 0。每个保留索引对应完整的量化行和原始块字节，Router、Gate、Up、Down 使用相同的新索引映射。源文件中的 PLE 和 Shared Expert 字节完整保留。第 41 层的专家物理宽度跟随全局元数据，选取固定的索引前缀，其评分字段保留为 null。发布候选仅使用主干推理。</p>
+<p><a href="https://github.com/ggml-org/llama.cpp/blob/d2640767401fd480bd939b18209b460b57a648a4/src/models/qwen4exp.cpp">固定 llama.cpp 的 Qwen4 实现</a></p>
+<h2 id="固定量化文件头的精确元素数">固定量化文件头的精确元素数</h2>
+<div class="table-scroll"><table><thead><tr><th>区域</th><th>张量元素数</th></tr></thead><tbody>
+<tr><td>主干第一至第 40 层及共用常规张量</td><td>35,037,607,040</td></tr>
+<tr><td>文件中内嵌的 <code>blk.40</code> MTP 块</td><td>858,624,768</td></tr>
+<tr><td><code>per_layer_token_embd.weight</code></td><td>20,480,458,752</td></tr>
+<tr><td>两片合计</td><td>56,376,690,560</td></tr>
+</tbody></table></div>
+<p>第二片的唯一张量形状为 <code>[128,160003584]</code>，量化为 IQ4_NL，payload 为 11,520,258,048 字节。精确数字取自固定 Unsloth GGUF 的张量维度，涵盖该量化发布所携带的 MTP 块。厂商对 MTP 模块的公布参数口径以其发布说明为准。</p></article></main></body></html>

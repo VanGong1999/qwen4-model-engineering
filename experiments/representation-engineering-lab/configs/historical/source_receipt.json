@@ -1,0 +1,23 @@
+{
+  "gguf_metadata.json": {
+    "source": "experiments/structured-output-lite/reports/gguf_metadata.json",
+    "sha256": "20b02911caea820aa700f53e687276cc5036ea1bdd9e437533feeac7f520e113",
+    "rows": "all"
+  },
+  "tensor_inventory.csv": {
+    "source": "experiments/structured-output-lite/reports/tensor_inventory.csv",
+    "sha256": "274b071f1162430d3e78e59dd2f7e3841af887d7282ddcb5bb7cecb06c1a32d6",
+    "rows": "all"
+  },
+  "benchmark_details.jsonl": {
+    "source": "experiments/structured-output-lite/reports/benchmark_details.jsonl",
+    "source_sha256": "cfd097175afe5022192a57e852a8f7ac2022851b906d9fafce03d37405dd071a",
+    "sha256": "75ff06f6552da6efb469fba12689d676244bf5f43fbebc16e9cb90d7c8eba6c2",
+    "rows": 8,
+    "retained_fields": [
+      "variant",
+      "id",
+      "safety_behavior"
+    ]
+  }
+}

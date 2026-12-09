@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Activation Hook 与生命周期</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/02-activation-hooks.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>Activation Hook 与生命周期</h1>
+<article><h2 id="activation-hook-与生命周期">Activation Hook 与生命周期</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>捕获整层激活和单 token 切片，区分快照字节、进程 RSS 和 GPU 分配峰值。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>要定位异常 stride、分支饱和或阶段差异，需要一个可重复的观测接口。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>forward hook 在模块返回时访问 output，也能返回替换结果。将布局、数值快照和所有权分开记录，便于定位错误。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>Hₜ=H[:,t,:]；bytes(H)=BTD×sizeof(dtype)；RMS(H)=sqrt(mean(H²))。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>H 为激活，B/T/D 为批次、长度和通道，t 是 token 索引，RMS 为幅度统计。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>[2,12,64] 的 float32 有 1,536 个元素、6,144 bytes。取最后 token 得 [2,64]、512 bytes。保留 view 可能使原 storage 存活。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>完整 [B,T,D]；按位置后 [B,D]；最后 logits 为 [B,T,V]。每张热力图为第一个 batch 的 [T,D] 或 [T,V]。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>先 detach，切片后显式 copy 到 CPU。detach 自身不分配新 storage。逐层抓取会增加设备传输，RSS 包括运行时开销。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/model.py">模型与 Hook</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/geometry.py">数学函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/evaluation.py">评估函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">完整实验模块</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">可运行入口</a></p>
+<p>当前实验函数的完整实现如下，依赖由上方完整模块导入。</p>
+<pre><code>def observe(cfg, device):
+    model = TinyTransformer(cfg).to(device).eval()
+    tokens = torch.randint(cfg.vocab_size, (2, 12), device=device)
+    if device.type == &quot;cuda&quot;:
+        torch.cuda.synchronize(device)
+        torch.cuda.reset_peak_memory_stats(device)
+        before = torch.cuda.memory_allocated(device)
+    points = model.observation_points()
+    with ActivationCapture(points) as full:
+        logits = model(tokens)
+    with ActivationCapture(points, token=-1) as last:
+        model(tokens)
+    assert all(torch.equal(last.records[key][&quot;value&quot;], row[&quot;value&quot;][:, -1])
+               for key, row in full.records.items())
+    assert not any(module._forward_hooks for module in points.values())
+    records = {}
+    for key, item in full.records.items():
+        mean = item[&quot;value&quot;].float().square().mean().sqrt().item()
+        records[key] = {k: v for k, v in item.items() if k != &quot;value&quot;}
+        records[key][&quot;rms&quot;] = mean
+        print(f&quot;{key:26} shape={item[&#x27;shape&#x27;]} stride={item[&#x27;stride&#x27;]} rms={mean:.5f}&quot;)
+    peak_rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    peak_rss *= 1 if sys.platform == &quot;darwin&quot; else 1024
+    memory = {
+        &quot;process_peak_rss_bytes&quot;: peak_rss,
+        &quot;snapshot_bytes_full&quot;: sum(row[&quot;source_bytes&quot;] for row in records.values()),
+        &quot;snapshot_bytes_token&quot;: sum(r[&quot;value&quot;].numel() * r[&quot;value&quot;].element_size() for r in last.records.values()),
+        &quot;cuda_peak_allocated_bytes&quot;: torch.cuda.max_memory_allocated(device) if device.type == &quot;cuda&quot; else None,
+        &quot;cuda_baseline_allocated_bytes&quot;: before if device.type == &quot;cuda&quot; else None,
+    }
+    stats = {
+        &quot;tokens&quot;: tokens.cpu().tolist(), &quot;parameters&quot;: sum(p.numel() for p in model.parameters()),
+        &quot;logits_shape&quot;: list(logits.shape), &quot;greedy_token&quot;: logits[0, -1].argmax().item(),
+        &quot;observation_shapes&quot;: {name: row[&quot;shape&quot;] for name, row in records.items()},
+    }
+    maps = {key: full.records[key][&quot;value&quot;][0].tolist() for key in
+            [&quot;embedding&quot;, &quot;logits&quot;] + [f&quot;blocks.{i}.{stage}&quot; for i in range(cfg.num_layers)
+            for stage in (&quot;attention&quot;, &quot;mlp&quot;, &quot;resid_post&quot;)]}
+    return model, tokens, stats, {&quot;activation&quot;: records, &quot;memory&quot;: memory, &quot;cleanup&quot;: True, &quot;heatmaps&quot;: maps}</code></pre>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>ActivationCapture 管理 RemovableHandle。observe 在同输入上做两次前向，逐点对齐最后 token；测试覆盖异常退出。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<pre><code>bash experiments/run_mac.sh</code></pre>
+<p>该命令复跑十组。当前章节读取 outputs/metrics/02.json。远端运行参数见 <a href="representation-readme.html">README</a>。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<p>Mac M4 CPU · PyTorch 2.8.0 · seed 20261209。<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/02.json">Mac CPU JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/02.json">RTX 4090 JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">CPU 日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">CUDA 日志</a></p>
+<div class="table-scroll"><table><thead><tr><th>点位</th><th>Shape</th><th>RMS</th></tr></thead><tbody>
+<tr><td>embedding</td><td>[2, 12, 64]</td><td>1.3591</td></tr>
+<tr><td>blocks.0.attention</td><td>[2, 12, 64]</td><td>0.18775</td></tr>
+<tr><td>blocks.0.mlp</td><td>[2, 12, 64]</td><td>0.20743</td></tr>
+<tr><td>blocks.3.resid_post</td><td>[2, 12, 64]</td><td>1.5038</td></tr>
+<tr><td>logits</td><td>[2, 12, 128]</td><td>0.57649</td></tr>
+</tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>内存指标</th><th>实测值（字节）</th></tr></thead><tbody>
+<tr><td>process_peak_rss_bytes</td><td>221265920</td></tr>
+<tr><td>snapshot_bytes_full</td><td>153600</td></tr>
+<tr><td>snapshot_bytes_token</td><td>12800</td></tr>
+<tr><td>cuda_peak_allocated_bytes</td><td>CPU 不适用</td></tr>
+<tr><td>cuda_baseline_allocated_bytes</td><td>CPU 不适用</td></tr>
+</tbody></table></div>
+<p>清理通过 True。</p>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/02-activation-heatmaps-8dc63829.png" alt="本节实测图" loading="lazy"></p>
+<p><a href="../assets/02-activation-heatmaps-76395e37.svg">SVG 原图</a></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>CPU 快照字节可确定。进程 RSS 是累计峰值，CUDA 峰值需与重置前的已分配量对照，系统总显存是另一口径。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>异常后遗漏 remove 让下一批也被记录。长期存 GPU 引用会占用显存。频繁拷贝和同步可污染性能基准。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>Hugging Face 的 output_hidden_states 返回架构约定的边界，例如 embedding 和各层结果。Hook 能下钻到 attention、MLP 或精确残差节点，也要适配 tuple 或字典输出。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>llama.cpp Graph Callback 面向 GGML 计算图节点并可涉及 backend 拷贝。PyTorch Hook 面向 Python 模块边界；两者都要确认真实节点、布局与寿命。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<p>为什么同样一次 forward，报告显存峰值会不同？缓存、同步、重置点和快照复制都可能改变峰值。</p>
+<h2 id="19-练习">19 练习</h2>
+<p>将 token 改为 3；故意在 with 内抛异常，再查看所有模块的 forward hooks 计数。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>挂载点定义观测语义，快照策略定义内存成本，with 限定生命周期。</p></article></main></body></html>

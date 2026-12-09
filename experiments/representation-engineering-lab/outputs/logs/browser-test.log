@@ -1,0 +1,9 @@
+### Result
+{"modules":14,"devices":2,"externalRequests":0,"pageErrors":0,"animation":"passed"}
+### Ran Playwright code
+```js
+await (async (page) => { const failures=[]; const outside=[]; page.on("pageerror",e=>failures.push(e.message)); await page.route("**/*", (route) => { const url = new URL(route.request().url()); if (url.hostname !== "127.0.0.1") { outside.push(url.hostname); return route.abort(); } return route.continue(); }); await page.goto("http://127.0.0.1:8769/visualization/index.html"); const nav=page.getByRole("navigation",{name:"实验课程"}).getByRole("button"); if (await nav.count()!==14) throw Error("Wrong number of modules"); for (const device of ["cpu","cuda"]) { await page.locator("#dataset").selectOption(device); for(let i=0;i<14;i++){await nav.nth(i).click();const controls = page.locator("#controls"); for(const menu of await controls.locator("select").all()){const options=await menu.locator("option").count(); if(options>1)await menu.selectOption({index:options-1});} for(const slider of await controls.locator("input[type=range]").all()){await slider.evaluate(el=>{el.value=el.max;el.dispatchEvent(new Event("input",{bubbles:true}));});} if(!(await page.locator("#chart svg").count())||!(await page.locator("#readout .metric").count()))throw Error("Module failed: "+device+" "+i); } } await nav.nth(0).click(); await page.getByRole("button",{name:"播放"}).click(); await page.waitForTimeout(650); if(await page.locator("#controls input").inputValue()==="0") throw Error("Animation stayed at frame zero"); await page.getByRole("button",{name:"暂停"}).click(); await nav.nth(6).click(); if(failures.length||outside.length)throw Error(JSON.stringify({failures,outside})); return {modules:14,devices:2,externalRequests:outside.length,pageErrors:failures.length,animation:"passed"}; })(page);
+```
+### Page
+- Page URL: http://127.0.0.1:8769/visualization/index.html
+- Page Title: 表征工程实验室

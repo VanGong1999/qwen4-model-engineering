@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>交付与验收</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/STATUS.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>交付与验收</h1>
+<article><h2 id="交付与验收">交付与验收</h2>
+<h2 id="已完成">已完成</h2>
+<div class="table-scroll"><table><thead><tr><th>交付</th><th>验证</th></tr></thead><tbody>
+<tr><td>十个实验</td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/run.json">Mac M4 CPU</a> 与 <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/run.json">RTX 4090</a> 两套运行均完成 10/10，逐组指标和全量 CSV 已保存。</td></tr>
+<tr><td>单元测试</td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/pytest-mac.log">Mac</a> 11 通过、1 CUDA 专用项跳过；<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/pytest-cuda.log">远端 CUDA</a> 12 通过。</td></tr>
+<tr><td>SSD 复现</td><td>在外接 SSD 上直接运行自带启动脚本和 <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/pytest-ssd.log">测试</a>，复用已有 Python 及 PyTorch 缓存。</td></tr>
+<tr><td>图表</td><td>十张分析图各有 PNG/SVG；<a href="../assets/lab-steering-f18b81a7.png">实际网页渲染</a>另行保存。</td></tr>
+<tr><td>交互页面</td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">14 个模块</a> 支持两套设备数据；经本机环回地址运行 Chromium，检查单选、滑块、动画、页面错误及外网请求。</td></tr>
+<tr><td>中文教程和源码阅读</td><td><a href="representation-docs-00-learning-roadmap.html">15 篇学习文档</a>，含真实输出、公式、源码、练习及 <a href="representation-docs-13-interview-questions.html">AI Infra 面试题</a>。</td></tr>
+<tr><td>PDF 合订本</td><td><a href="../assets/representation-engineering-lab-a8338d27.pdf">41 页中文手册</a>，全部页面已渲染检查，15 个章节标题经文本抽取验证。</td></tr>
+<tr><td>Notebook</td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/notebooks/representation_engineering_lab.ipynb">课程 Notebook</a> 的 5 个代码单元<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/notebook-test.log">实际执行</a>。</td></tr>
+<tr><td>上一项目证据</td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/configs/historical/source_receipt.json">只读快照回执</a>记录 GGUF 元数据、张量库存与历史 A/C 的配对结果。</td></tr>
+<tr><td>服务器归档</td><td>远端实验、日志及测试已取回 SSD。后续文档、网页及文件检查都在 Mac 完成。</td></tr>
+</tbody></table></div>
+<h2 id="未完成与边界">未完成与边界</h2>
+<ul><li>必交项与可选 PDF 已完成。历史安全探针只有四对，合成行为实验使用随机权重或模拟器，其证据范围保留在各报告中。</li><li>浏览器自动化工具拦截 file://。交互通过环回 HTTP 启动的 Chromium 验证，测试中无外网请求，静态文件使用相对路径和本地内嵌实验数据。</li></ul></article></main></body></html>

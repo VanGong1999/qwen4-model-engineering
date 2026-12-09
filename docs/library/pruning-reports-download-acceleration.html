@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>下载加速记录</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/structured-output-lite/reports/download_acceleration.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">GGUF 剪枝</p><h1>下载加速记录</h1>
+<article><h2 id="下载加速记录">下载加速记录</h2>
+<p>2026-12-09 在指定 4090 服务器对同一固定模型做分段测试。</p>
+<div class="table-scroll"><table><thead><tr><th>路线</th><th>实测</th></tr></thead><tbody>
+<tr><td>远端 ModelScope 三路额外 Range 请求</td><td>约 3.3 MB/s</td></tr>
+<tr><td>同时运行中的原两路续传</td><td>约 2.9 MB/s</td></tr>
+<tr><td>合计</td><td>约 6.2 MB/s</td></tr>
+<tr><td>Mac ModelScope</td><td>5.3 MB/s，16 MiB 测试</td></tr>
+<tr><td>Mac Hugging Face 官方 CDN</td><td>3.3 MB/s，16 MiB 测试</td></tr>
+<tr><td>Mac HF-Mirror</td><td>2.4 MB/s，16 MiB 测试</td></tr>
+<tr><td>Mac 到服务器经 SSH</td><td>1.46 MB/s，40.5 MB 测试</td></tr>
+<tr><td>服务器到 Mac 经 SSH</td><td>4.21 MB/s，40.5 MB 测试</td></tr>
+</tbody></table></div>
+<p>官方 SDK 的 region 探测返回空值。该节点继续使用 ModelScope 公网下载。六路 Range 下载在 11:44:22 启动，继承第一片 4,024,528,896 字节、第二片 4,031,787,008 字节。每个 64 MiB 范围校验 HTTP 响应区间，并在写入后记录日志。两个完整文件校验 SHA-256。下载多个分片时共享链路带宽，第二片完成后剩余连接继续下载第一片。</p>
+<p><a href="https://github.com/modelscope/modelscope_hub">ModelScope 官方 SDK</a></p>
+<p>后续低比特对照优先从相同的 GGUF 发布者选取，直接复用 SHA-256 完全一致的 PLE 分片，可节约约 11.52 GB 下载量。模型权重上传需等 192E 候选的实际推理和校验通过。账号已通过官方 API 的只读认证。</p>
+<p>官方上传 SDK 有全局 LFS 内容复用逻辑。如果目标仓库的服务端确认 PLE 的现有 SHA-256 可复用，主文件之外约 11.52 GB 的 PLE 数据无需再次传输。正式上传后检查仓库可见性、逐文件字节和两个 GGUF 的服务端 SHA-256。</p>
+<p><a href="https://github.com/modelscope/modelscope_hub/blob/main/src/modelscope_hub/_upload.py">官方 SDK 上传实现</a></p></article></main></body></html>

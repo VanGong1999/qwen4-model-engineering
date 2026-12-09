@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>玩具 Linear 的 Weight Orthogonalization</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/06-weight-orthogonalization.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>玩具 Linear 的 Weight Orthogonalization</h1>
+<article><h2 id="玩具-linear-的-weight-orthogonalization">玩具 Linear 的 Weight Orthogonalization</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>区分输入和输出空间，验证左乘、右乘、Bias、Rank-1 Update 和奇异值。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>相同权重 Shape 或 rank 也可能失去某个输出坐标，必须验证变换作用所在的空间。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>y=Wx+b。投掉输出方向时在左边作用并变换 Bias；输入只保留正交成分时在右边作用，Bias 不参与输入映射。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>Wout=Pout W=W−u(uᵀW)，bout=Pout b；Win=W Pin=W−(Wv)vᵀ；P=I−ddᵀ。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>W 为 [M,N]，u∈ℝᴹ、v∈ℝᴺ 为单位轴，b∈ℝᴹ。外积更新秩至多为 1，Frobenius Norm 是元素平方和开根。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>W=[[1,2],[3,4]]。u=e₁ 时左乘后第一行归零，v=e₁ 右乘后第一列归零。b=(1,1) 左乘变 (0,1)，右乘仍 (1,1)。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>W [12,8]，b [12]，输入 [256,8]，输出 [256,12]，Pout [12,12]，Pin [8,8]。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>nn.Linear 权重按 [out,in] 存储，批次在前做 XWᵀ+b。保留原始副本和两种独立输出，用 float64 检查误差。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/model.py">模型与 Hook</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/geometry.py">数学函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/evaluation.py">评估函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">完整实验模块</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">可运行入口</a></p>
+<p>当前实验函数的完整实现如下，依赖由上方完整模块导入。</p>
+<pre><code>def weight_study(g):
+    # No existing model instance is accepted by this experiment.
+    layer = nn.Linear(8, 12, bias=True, dtype=torch.float64)
+    weight, bias = layer.weight.detach().clone(), layer.bias.detach().clone()
+    x = torch.randn(256, 8, generator=g, dtype=weight.dtype)
+    u = unit(torch.randn(12, generator=g, dtype=weight.dtype))
+    v = unit(torch.randn(8, generator=g, dtype=weight.dtype))
+    left, right = orthogonal_projector(u), orthogonal_projector(v)
+    rows = []
+    original = x @ weight.T + bias
+    for variant, w, b in ((&quot;original&quot;, weight, bias), (&quot;output_left&quot;, left @ weight, left @ bias),
+                          (&quot;input_right&quot;, weight @ right, bias)):
+        output = x @ w.T + b
+        values = torch.linalg.svdvals(w)
+        expected = original @ left if variant == &quot;output_left&quot; else (x @ right) @ weight.T + bias if variant == &quot;input_right&quot; else original
+        rows.append({
+            &quot;variant&quot;: variant, &quot;shape&quot;: list(w.shape), &quot;rank&quot;: int(torch.linalg.matrix_rank(w)),
+            &quot;delta_rank&quot;: int(torch.linalg.matrix_rank(w-weight, atol=1e-12)),
+            &quot;frobenius&quot;: w.norm().item(), &quot;max_identity_error&quot;: (output-expected).abs().max().item(),
+            &quot;singular_values&quot;: values.tolist(), &quot;output_along_u_rms&quot;: (output @ u).square().mean().sqrt().item(),
+            &quot;output_norm_mean&quot;: output.norm(dim=-1).mean().item(),
+            &quot;output_norm_quantiles&quot;: torch.quantile(output.norm(dim=-1), torch.tensor([0.1,0.5,0.9], dtype=x.dtype)).tolist(),
+        })
+    return {&quot;variants&quot;: rows, &quot;input_annihilation_error&quot;: ((weight @ right) @ v).abs().max().item(),
+            &quot;original_layer_weights_unchanged&quot;: torch.equal(layer.weight, weight), &quot;output_count&quot;: len(x)}</code></pre>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>随机 Linear 的参数通过 detach/clone 读取；记录三种矩阵的 SVD、输出范数分位、目标坐标和恒等式误差。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<pre><code>bash experiments/run_mac.sh</code></pre>
+<p>该命令复跑十组。当前章节读取 outputs/metrics/06.json。远端运行参数见 <a href="representation-readme.html">README</a>。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<p>Mac M4 CPU · PyTorch 2.8.0 · seed 20261209。<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/06.json">Mac CPU JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/06.json">RTX 4090 JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">CPU 日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">CUDA 日志</a></p>
+<div class="table-scroll"><table><thead><tr><th>变换</th><th>Shape</th><th>秩</th><th>更新秩</th><th>Frobenius</th><th>u 坐标 RMS</th><th>输出恒等式误差</th></tr></thead><tbody>
+<tr><td>original</td><td>[12, 8]</td><td>8</td><td>0</td><td>2.0132</td><td>0.43325</td><td>0</td></tr>
+<tr><td>output_left</td><td>[12, 8]</td><td>8</td><td>1</td><td>1.9615</td><td>9.7612e-17</td><td>8.8818e-16</td></tr>
+<tr><td>input_right</td><td>[12, 8]</td><td>7</td><td>1</td><td>1.889</td><td>0.39531</td><td>8.8818e-16</td></tr>
+</tbody></table></div>
+<p>原始权重保持一致 True。输入方向消除误差 3.4694e-17。</p>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/06-weight-map-f1e05c40.png" alt="本节实测图" loading="lazy"></p>
+<p><a href="../assets/06-weight-map-ada87dc9.svg">SVG 原图</a></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>左乘后 12 维输出少一个方向仍可保持秩 8。右乘让指定输入轴进入零空间，在本例的满列秩权重下降为 7。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>漏掉 Bias 会留下方向残量。使用转置后的视觉行容易搞反乘法侧；极小奇异值按显式阈值判秩。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>谱和坐标是局部性质。同样的范数变化可能触及完全不同的下游功能。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>量化分块下通用数值变换要重算块编码。部署验收同时检查形状、布局、算子及输出精度。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<p>输出投影不降 rank 就表示无效吗？输出空间有余量时像仍可保持同维，但指定投影方向已经被消去。</p>
+<h2 id="19-练习">19 练习</h2>
+<p>令 W=[I₈;0]，分别令 u 落在前 8 维或最后 4 维，先预测秩再计算。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>矩阵乘法侧由空间决定，Bias 属于输出空间。</p></article></main></body></html>

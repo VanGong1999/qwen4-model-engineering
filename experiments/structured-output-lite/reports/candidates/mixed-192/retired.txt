@@ -1,0 +1,1 @@
+Both remote GGUF shard links released after successful evidence sync.

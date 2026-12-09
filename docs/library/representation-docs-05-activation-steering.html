@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Activation Steering</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/05-activation-steering.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>Activation Steering</h1>
+<article><h2 id="activation-steering">Activation Steering</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>限定干预层与 token，度量隐藏状态、logits、概率和非目标变化。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>限定作用域的运行时干预便于设置反事实对照，观察影响是否沿后续 block 传播。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>在残差位置加 αu；靠前的变化还经过更多 attention、MLP 和 LN。线性 probe 仅用来读出人工坐标。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>h′=h+αu；s=σ(hfinal·u)；TV(p,q)=0.5Σ|pᵢ−qᵢ|；logits RMS=√mean((z′−z)²)。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>h 是激活，u 是人工单位方向，α 是强度，s 为 probe，z/z′ 为前后 logits，p/q 是 Softmax 概率。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>h=(1,2)，u=(1,0)，α=2，得 (3,2)。L2 改变 2，sigmoid 从 .731 升至 .953；余弦 7/√65≈.868。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>Hook 输出 [B,T,D]，仅更新最后一个 token [B,D]，词表 logits [B,128]。非目标 TV 使用索引 2…127 上的条件概率。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>clone 后按切片写入，避免共享引用被原位修改。方向和激活须同设备同 dtype。观察快照另复制到 CPU。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/model.py">模型与 Hook</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/geometry.py">数学函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/evaluation.py">评估函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">完整实验模块</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">可运行入口</a></p>
+<p>当前实验函数的完整实现如下，依赖由上方完整模块导入。</p>
+<pre><code>def steering_study(model, tokens, g):
+    direction = unit(torch.randn(model.cfg.hidden_size, generator=g)).to(tokens.device)
+    d = direction * 1.0
+    with ActivationCapture({&quot;last&quot;: model.blocks[-1].resid_post}, token=-1) as base:
+        normal = model(tokens)[:, -1]
+    initial = base.records[&quot;last&quot;][&quot;value&quot;].to(tokens.device)
+    rows = []
+    for layer in (0, 1, model.cfg.num_layers-1):
+        for alpha in (-4, -2, -1, 0, 1, 2, 4):
+            def steer(_module, _args, output):
+                change = output.clone()
+                change[:, -1] += alpha * d
+                return change
+
+            handle = model.blocks[layer].resid_post.register_forward_hook(steer)
+            try:
+                with ActivationCapture({&quot;last&quot;: model.blocks[-1].resid_post}, token=-1) as hook:
+                    changed = model(tokens)[:, -1]
+            finally:
+                handle.remove()
+            state = hook.records[&quot;last&quot;][&quot;value&quot;].to(tokens.device)
+            p, q = normal.softmax(-1), changed.softmax(-1)
+            rows.append({
+                &quot;layer&quot;: layer, &quot;alpha&quot;: alpha, &quot;hidden_l2_change&quot;: (state - initial).norm(dim=-1).mean().item(),
+                &quot;hidden_cosine&quot;: F.cosine_similarity(state, initial).mean().item(),
+                &quot;logits_rms_change&quot;: (changed - normal).square().mean().sqrt().item(),
+                &quot;probability_total_variation&quot;: (0.5 * (q-p).abs().sum(-1)).mean().item(),
+                &quot;style_probe_probability&quot;: (state @ d).sigmoid().mean().item(),
+                &quot;non_target_conditional_tv&quot;: (0.5 * (changed[:, 2:].softmax(-1) - normal[:, 2:].softmax(-1)).abs().sum(-1)).mean().item(),
+                &quot;kl&quot;: kl_logits(normal, changed).mean().item(),
+            })
+    clean = torch.equal(model(tokens)[:, -1], normal)
+    return {&quot;sweep&quot;: rows, &quot;baseline_restored&quot;: clean, &quot;scope&quot;: &quot;synthetic linear probe and untrained model&quot;}</code></pre>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>基准前向后逐层遍历七档 α，finally 移除 Hook，观察统一的最后层位置，最终核对完整恢复。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<pre><code>bash experiments/run_mac.sh</code></pre>
+<p>该命令复跑十组。当前章节读取 outputs/metrics/05.json。远端运行参数见 <a href="representation-readme.html">README</a>。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<p>Mac M4 CPU · PyTorch 2.8.0 · seed 20261209。<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/05.json">Mac CPU JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/05.json">RTX 4090 JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">CPU 日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">CUDA 日志</a></p>
+<div class="table-scroll"><table><thead><tr><th>层</th><th>α</th><th>Hidden L2</th><th>隐藏余弦</th><th>Logits RMS</th><th>概率 TV</th><th>Probe</th><th>非目标 TV</th></tr></thead><tbody>
+<tr><td>0</td><td>-4</td><td>4.2186</td><td>0.95001</td><td>0.18117</td><td>0.070652</td><td>0.0010947</td><td>0.070496</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0.062952</td><td>0</td></tr>
+<tr><td>0</td><td>4</td><td>4.2691</td><td>0.9353</td><td>0.2147</td><td>0.088022</td><td>0.79882</td><td>0.088193</td></tr>
+<tr><td>1</td><td>-4</td><td>4.0257</td><td>0.95481</td><td>0.17305</td><td>0.067652</td><td>0.0012723</td><td>0.067777</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0.062952</td><td>0</td></tr>
+<tr><td>1</td><td>4</td><td>4.0351</td><td>0.94202</td><td>0.20431</td><td>0.08425</td><td>0.76502</td><td>0.084875</td></tr>
+<tr><td>3</td><td>-4</td><td>4</td><td>0.9569</td><td>0.16844</td><td>0.066882</td><td>0.0012355</td><td>0.066816</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0.062952</td><td>0</td></tr>
+<tr><td>3</td><td>4</td><td>4</td><td>0.94247</td><td>0.20123</td><td>0.08523</td><td>0.77482</td><td>0.085555</td></tr>
+</tbody></table></div>
+<p>清理后的基准恢复 True。</p>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/05-steering-8489b832.png" alt="本节实测图" loading="lazy"></p>
+<p><a href="../assets/05-steering-ef402f7d.svg">SVG 原图</a></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>相同 α 可同时改善人工 probe 并改变非目标分布。比较 α=0、正负强度和不同层，随机 token 的得分没有语言质量含义。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>错误挂载点或对所有 token 注入都会改变问题。比较 TV 前明确全词表还是条件分布。移除 Hook 后必须复跑。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>CAA 论文在 Llama 2 Chat 的评估中研究激活加法。这里验证的是随机模型中的数值响应。参见 <a href="https://arxiv.org/abs/2312.06681">CAA 论文</a>。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>Runtime Steering 的激活编辑和请求同寿命。永久权重编辑改变版本与产物，需要另做回滚、验收和量化测试。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<p>为何要有 α=0？它测量 Hook、复制和日志自身是否引入输出变化。</p>
+<h2 id="19-练习">19 练习</h2>
+<p>改为只写第 0 个 token，比较后序晚一点的 token 和本来不受该层影响的输出位置。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>固定输入和作用域，报告目标、非目标及恢复结果。</p></article></main></body></html>

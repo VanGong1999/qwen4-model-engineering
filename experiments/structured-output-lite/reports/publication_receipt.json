@@ -1,0 +1,33 @@
+{
+  "verified_at": "2026-12-09T16:00:06+08:00",
+  "modelscope": {
+    "url": "https://modelscope.cn/models/gongfan990/Qwen4-35B-A3B-StructuredOutput-Lite-GGUF",
+    "visibility": "public",
+    "default_language": "zh",
+    "model_card_sha256": {
+      "README.md": "49e4ce57ef7da5ac0cf5817e1f0135254edc67c8ad8ebbf7f243187ebd74deac",
+      "README_en.md": "a29faf4a1af4b9e141a439486100376707a80a4efcc38f45cd04bce58d50c781"
+    }
+  },
+  "huggingface": {
+    "url": "https://huggingface.co/gong0907/Qwen4-35B-A3B-StructuredOutput-Lite-GGUF",
+    "visibility": "public",
+    "default_language": "en",
+    "revision": "50d835775487ecb48e9e3c5374ff51f925312e6d",
+    "model_card_sha256": {
+      "README.md": "970ba714c77ca85ace8436f0e9299d86bf02c1112af1c554701eeffabb101e34",
+      "README_zh.md": "c68b9e22b2e965923ecc43018dbcf30ac796dc88bc1e20c8573c6ac4d82bbb4b"
+    }
+  },
+  "ssd_release_directory": "experiments/structured-output-lite/Qwen4-35B-A3B-StructuredOutput-Lite-GGUF",
+  "gguf": {
+    "Qwen4-35B-A3B-StructuredOutput-Lite-192E-UD-Q4_K_XL-00001-of-00002.gguf": {
+      "sha256": "9121a764dfc5d5bd77ea39e7806aa7a12913ed07d203b528265a4bed0218ab61",
+      "bytes": 19211460704
+    },
+    "Qwen4-35B-A3B-StructuredOutput-Lite-192E-UD-Q4_K_XL-00002-of-00002.gguf": {
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+      "bytes": 11520258240
+    }
+  }
+}

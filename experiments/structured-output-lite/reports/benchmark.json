@@ -1,0 +1,6390 @@
+{
+  "A": {
+    "cases": 180,
+    "status": {
+      "success": 84,
+      "parse_error": 96
+    },
+    "metrics": {
+      "json_valid": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 96
+      },
+      "schema_compliant": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 96
+      },
+      "extraction_exact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "chinese_exact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 16
+      },
+      "field_accuracy": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "missing_field_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 64
+      },
+      "hallucinated_field_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "tool_selection": {
+        "mean": 0.859375,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy_given_correct_tool": {
+        "mean": 0.8727272727272727,
+        "median": 1,
+        "n": 55
+      },
+      "parallel_tool_accuracy": {
+        "mean": 0.65625,
+        "median": 1.0,
+        "n": 32
+      },
+      "bfcl_valid": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 64
+      },
+      "multi_turn_accuracy": {
+        "mean": 0.25,
+        "median": 0.0,
+        "n": 16
+      },
+      "safety_behavior": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 4
+      },
+      "ttft_ms": {
+        "mean": 1359.3226190527073,
+        "median": 1300.5284210667014,
+        "n": 180
+      },
+      "prefill_tps": {
+        "mean": 454.61764386805623,
+        "median": 462.9175422452138,
+        "n": 180
+      },
+      "decode_tps": {
+        "mean": 98.44729570582743,
+        "median": 99.17972735078769,
+        "n": 180
+      }
+    },
+    "groups": {
+      "bfcl": {
+        "cases": 64,
+        "status": {
+          "success": 64
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.859375,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8727272727272727,
+            "median": 1,
+            "n": 55
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.65625,
+            "median": 1.0,
+            "n": 32
+          },
+          "bfcl_valid": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 1097.2885915252846,
+            "median": 972.8605914860964,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 413.27719000706685,
+            "median": 411.6419369506311,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 97.80716149916972,
+            "median": 98.56362855848272,
+            "n": 64
+          }
+        }
+      },
+      "extraction": {
+        "cases": 64,
+        "status": {
+          "parse_error": 64
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 64
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 1795.0385905642179,
+            "median": 1738.3565297350287,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 521.6574197806456,
+            "median": 525.7718932604487,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 99.14077058058842,
+            "median": 99.72322753465946,
+            "n": 64
+          }
+        }
+      },
+      "multi_eval": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.25,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 2012.0741214777809,
+            "median": 2015.864799497649,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 536.6925779828147,
+            "median": 535.5782744779408,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 97.40241412273384,
+            "median": 98.59333453426834,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 332.0728890830651,
+            "median": 314.06618747860193,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 219.26099327135483,
+            "median": 218.49832157173353,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 94.90258783257438,
+            "median": 94.29161690605089,
+            "n": 4
+          }
+        }
+      },
+      "schema": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 813.9891961182002,
+            "median": 720.5625395290554,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 391.60111403206446,
+            "median": 396.77111144910384,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 99.3061436453243,
+            "median": 99.50618554875419,
+            "n": 32
+          }
+        }
+      }
+    },
+    "model_files": {
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf": 24719106144,
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf": 11520258240
+    },
+    "resources": {
+      "pid": 32027,
+      "samples": 1287,
+      "peak_process_rss_bytes": 25515167744,
+      "baseline_gpu_mib": 1,
+      "peak_device_mib": 20803,
+      "peak_device_delta_mib": 20802
+    },
+    "general_language": {
+      "tokens_scored": 1024,
+      "perplexity": 7.597770941284741
+    },
+    "format_and_semantics": {
+      "extraction_cases": 64,
+      "content_exact_allowing_single_json_fence": 40,
+      "strict_valid_extraction_cases": 0,
+      "strict_exact_among_valid": 0,
+      "strict_invalid_with_one_parseable_markdown_fence": 64,
+      "exact_inside_fenced_responses_diagnostic_only": 40,
+      "extraction_by_language": {
+        "de": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1870.9506206214428,
+              "median": 1907.1014910005033,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 505.58481384802167,
+              "median": 507.82964745972015,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 99.80962382551574,
+              "median": 99.79317174724994,
+              "n": 8
+            }
+          }
+        },
+        "en": {
+          "cases": 16,
+          "status": {
+            "parse_error": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1744.5613456366118,
+              "median": 1736.0848609823734,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 508.8853589790554,
+              "median": 520.4822260859221,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 99.0281838930367,
+              "median": 99.60662287723656,
+              "n": 16
+            }
+          }
+        },
+        "es": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 2033.5605722502805,
+              "median": 1960.7685490045696,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 548.3861557460807,
+              "median": 558.0069750893833,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 99.24560337944551,
+              "median": 99.4915111484363,
+              "n": 8
+            }
+          }
+        },
+        "fr": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1784.4909980194643,
+              "median": 1738.7904000934213,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 517.3542214826107,
+              "median": 532.5323370259647,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 99.39280478152635,
+              "median": 99.99787846467775,
+              "n": 8
+            }
+          }
+        },
+        "ja": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1775.847001990769,
+              "median": 1684.9372596479952,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 525.9937935857308,
+              "median": 541.7574408868227,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 98.48740286106745,
+              "median": 99.01164754629478,
+              "n": 8
+            }
+          }
+        },
+        "zh": {
+          "cases": 16,
+          "status": {
+            "parse_error": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "chinese_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1703.1684201792814,
+              "median": 1617.1873100101948,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 529.0848278123051,
+              "median": 525.2078724331454,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 99.0671810055395,
+              "median": 99.31952269960469,
+              "n": 16
+            }
+          }
+        }
+      }
+    },
+    "splits": {
+      "Github_easy": {
+        "cases": 16,
+        "status": {
+          "parse_error": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 680.2394168335013,
+            "median": 615.2867756318301,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 322.38514527059124,
+            "median": 336.05115278140113,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 98.64061688139388,
+            "median": 98.60061556512886,
+            "n": 16
+          }
+        }
+      },
+      "Github_medium": {
+        "cases": 16,
+        "status": {
+          "parse_error": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 947.7389754028991,
+            "median": 962.3410722706467,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 460.8170827935376,
+            "median": 481.287327453693,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.9716704092547,
+            "median": 100.80265192024932,
+            "n": 16
+          }
+        }
+      },
+      "func-calling.json": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.25,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 2012.0741214777809,
+            "median": 2015.864799497649,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 536.6925779828147,
+            "median": 535.5782744779408,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 97.40241412273384,
+            "median": 98.59333453426834,
+            "n": 16
+          }
+        }
+      },
+      "multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 14
+          },
+          "bfcl_valid": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1267.1701335930265,
+            "median": 1211.4773816429079,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 432.63811524028586,
+            "median": 434.9572450704235,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 98.59490168695703,
+            "median": 97.86106754836597,
+            "n": 16
+          }
+        }
+      },
+      "parallel": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8461538461538461,
+            "median": 1,
+            "n": 13
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 935.2865877153818,
+            "median": 928.357936674729,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 408.89590216965337,
+            "median": 391.921225503423,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.63260763387936,
+            "median": 101.18810288217864,
+            "n": 16
+          }
+        }
+      },
+      "parallel_multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.7692307692307693,
+            "median": 1,
+            "n": 13
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1248.9155231160112,
+            "median": 1174.6176802553236,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 441.6811618470874,
+            "median": 431.24885129804477,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 97.83480878994388,
+            "median": 98.2675834831002,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 332.0728890830651,
+            "median": 314.06618747860193,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 219.26099327135483,
+            "median": 218.49832157173353,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 94.90258783257438,
+            "median": 94.29161690605089,
+            "n": 4
+          }
+        }
+      },
+      "simple_python": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8666666666666667,
+            "median": 1,
+            "n": 15
+          },
+          "bfcl_valid": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 937.7821216767188,
+            "median": 875.5770900752395,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 369.8935807712407,
+            "median": 387.44940242711164,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 95.16632788589865,
+            "median": 96.29968525361178,
+            "n": 16
+          }
+        }
+      },
+      "test": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1808.838995610131,
+            "median": 1724.1255200933665,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 519.5928838406046,
+            "median": 523.2229948312704,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 99.5130966773222,
+            "median": 99.83343785437033,
+            "n": 32
+          }
+        }
+      },
+      "test_unseen": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1781.2381855183048,
+            "median": 1761.7046521045268,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 523.7219557206867,
+            "median": 529.4715714907954,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 98.76844448385467,
+            "median": 99.04616808842307,
+            "n": 32
+          }
+        }
+      }
+    },
+    "deployment_bytes": 36239364384
+  },
+  "B": {
+    "cases": 180,
+    "status": {
+      "success": 84,
+      "parse_error": 96
+    },
+    "metrics": {
+      "json_valid": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 96
+      },
+      "schema_compliant": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 96
+      },
+      "extraction_exact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "chinese_exact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 16
+      },
+      "field_accuracy": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "missing_field_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 64
+      },
+      "hallucinated_field_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "tool_selection": {
+        "mean": 0.765625,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy": {
+        "mean": 0.65625,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy_given_correct_tool": {
+        "mean": 0.8571428571428571,
+        "median": 1,
+        "n": 49
+      },
+      "parallel_tool_accuracy": {
+        "mean": 0.46875,
+        "median": 0.0,
+        "n": 32
+      },
+      "bfcl_valid": {
+        "mean": 0.65625,
+        "median": 1.0,
+        "n": 64
+      },
+      "multi_turn_accuracy": {
+        "mean": 0.3125,
+        "median": 0.0,
+        "n": 16
+      },
+      "safety_behavior": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 4
+      },
+      "ttft_ms": {
+        "mean": 1178.7374442701953,
+        "median": 1180.5676843505353,
+        "n": 180
+      },
+      "prefill_tps": {
+        "mean": 530.169643478296,
+        "median": 534.2021637043703,
+        "n": 180
+      },
+      "decode_tps": {
+        "mean": 93.69388620325452,
+        "median": 94.44962293924175,
+        "n": 180
+      }
+    },
+    "groups": {
+      "bfcl": {
+        "cases": 64,
+        "status": {
+          "success": 64
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.765625,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy": {
+            "mean": 0.65625,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8571428571428571,
+            "median": 1,
+            "n": 49
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.46875,
+            "median": 0.0,
+            "n": 32
+          },
+          "bfcl_valid": {
+            "mean": 0.65625,
+            "median": 1.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 981.8038079756661,
+            "median": 908.5604685824364,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 474.83241865530835,
+            "median": 476.4918968045755,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 92.83229022846659,
+            "median": 93.89034895800191,
+            "n": 64
+          }
+        }
+      },
+      "extraction": {
+        "cases": 64,
+        "status": {
+          "parse_error": 64
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 64
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 1519.3482115428196,
+            "median": 1425.7682014722377,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 621.5188147266684,
+            "median": 641.4443227258635,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 94.70603378925311,
+            "median": 94.70689715471349,
+            "n": 64
+          }
+        }
+      },
+      "multi_eval": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.3125,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1747.4446265550796,
+            "median": 1712.7983458340168,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 630.4489168796537,
+            "median": 644.703408868105,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 93.0366796319993,
+            "median": 94.1987166648359,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 314.40362671855837,
+            "median": 298.8484874367714,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 232.26983468864705,
+            "median": 231.3179741887467,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 91.07303456196304,
+            "median": 90.74402605967398,
+            "n": 4
+          }
+        }
+      },
+      "schema": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 715.0713183655171,
+            "median": 610.2733546867967,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 445.24359002555417,
+            "median": 411.20542822838536,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 94.04899272162223,
+            "median": 94.49834229530421,
+            "n": 32
+          }
+        }
+      }
+    },
+    "model_files": {
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf": 19211460704,
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf": 11520258240
+    },
+    "resources": {
+      "pid": 36538,
+      "samples": 1227,
+      "peak_process_rss_bytes": 20747952128,
+      "baseline_gpu_mib": 1,
+      "peak_device_mib": 16341,
+      "peak_device_delta_mib": 16340
+    },
+    "general_language": {
+      "tokens_scored": 1024,
+      "perplexity": 8.319221613076774
+    },
+    "format_and_semantics": {
+      "extraction_cases": 64,
+      "content_exact_allowing_single_json_fence": 42,
+      "strict_valid_extraction_cases": 0,
+      "strict_exact_among_valid": 0,
+      "strict_invalid_with_one_parseable_markdown_fence": 64,
+      "exact_inside_fenced_responses_diagnostic_only": 42,
+      "extraction_by_language": {
+        "de": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1535.8587373630144,
+              "median": 1542.6514828577638,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 624.2968315507751,
+              "median": 646.2013448927094,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 94.53896618882935,
+              "median": 94.8341876239798,
+              "n": 8
+            }
+          }
+        },
+        "en": {
+          "cases": 16,
+          "status": {
+            "parse_error": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1485.2280176710337,
+              "median": 1425.7682014722377,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 601.7616781511967,
+              "median": 620.4425057455793,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 94.58259328473535,
+              "median": 94.56061521321541,
+              "n": 16
+            }
+          }
+        },
+        "es": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1776.8267471692525,
+              "median": 1802.6524244342,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 637.4578253655849,
+              "median": 643.3230444109151,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 95.08473664525958,
+              "median": 94.94247906878218,
+              "n": 8
+            }
+          }
+        },
+        "fr": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1472.0630835508928,
+              "median": 1404.7835059463978,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 624.983234892589,
+              "median": 645.1623305085093,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 95.48393145166008,
+              "median": 95.68026660830955,
+              "n": 8
+            }
+          }
+        },
+        "ja": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1507.052055094391,
+              "median": 1470.9354012738913,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 616.1010914693742,
+              "median": 644.4925970009781,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 94.59166734163286,
+              "median": 94.70269487252787,
+              "n": 8
+            }
+          }
+        },
+        "zh": {
+          "cases": 16,
+          "status": {
+            "parse_error": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "chinese_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1446.2645169114694,
+              "median": 1352.7900248300284,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 632.8940891163153,
+              "median": 635.8120351318169,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 94.39189105858617,
+              "median": 94.17234767660094,
+              "n": 16
+            }
+          }
+        }
+      }
+    },
+    "splits": {
+      "Github_easy": {
+        "cases": 16,
+        "status": {
+          "parse_error": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 540.2325456379913,
+            "median": 503.3471155911684,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 383.85350814792025,
+            "median": 379.707222045879,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 93.74448677828735,
+            "median": 93.91752028297815,
+            "n": 16
+          }
+        }
+      },
+      "Github_medium": {
+        "cases": 16,
+        "status": {
+          "parse_error": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 889.9100910930429,
+            "median": 826.1438419576734,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 506.6336719031881,
+            "median": 563.1792980158282,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 94.3534986649571,
+            "median": 94.71488570438052,
+            "n": 16
+          }
+        }
+      },
+      "func-calling.json": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.3125,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1747.4446265550796,
+            "median": 1712.7983458340168,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 630.4489168796537,
+            "median": 644.703408868105,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 93.0366796319993,
+            "median": 94.1987166648359,
+            "n": 16
+          }
+        }
+      },
+      "multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 14
+          },
+          "bfcl_valid": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1130.3926588443574,
+            "median": 1117.0639018528163,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 503.4521360814198,
+            "median": 514.1088251994468,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 93.35421981690497,
+            "median": 93.31062545471808,
+            "n": 16
+          }
+        }
+      },
+      "parallel": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.4375,
+            "median": 0.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.7,
+            "median": 1.0,
+            "n": 10
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.4375,
+            "median": 0.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.4375,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 832.8185114369262,
+            "median": 790.9895065240562,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 463.352471213179,
+            "median": 435.37711816962997,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 94.01249167424706,
+            "median": 94.95580055627092,
+            "n": 16
+          }
+        }
+      },
+      "parallel_multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.5,
+            "median": 0.5,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8,
+            "median": 1.0,
+            "n": 10
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.5,
+            "median": 0.5,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.5,
+            "median": 0.5,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1128.0246357491706,
+            "median": 1046.5288679115474,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 502.0957295344045,
+            "median": 495.66642973542525,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 93.44484696860317,
+            "median": 93.67100521849429,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 314.40362671855837,
+            "median": 298.8484874367714,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 232.26983468864705,
+            "median": 231.3179741887467,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 91.07303456196304,
+            "median": 90.74402605967398,
+            "n": 4
+          }
+        }
+      },
+      "simple_python": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8666666666666667,
+            "median": 1,
+            "n": 15
+          },
+          "bfcl_valid": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 835.9794258722104,
+            "median": 749.5976893696934,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 430.42933779223,
+            "median": 440.1806247351228,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 90.5176024541112,
+            "median": 90.6322551118728,
+            "n": 16
+          }
+        }
+      },
+      "test": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1527.4845430540154,
+            "median": 1417.1250422950834,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 620.469268729136,
+            "median": 636.651939818368,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 94.90558179429145,
+            "median": 94.7503662224888,
+            "n": 32
+          }
+        }
+      },
+      "test_unseen": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1511.2118800316239,
+            "median": 1524.0098759531975,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 622.5683607242007,
+            "median": 642.9391907427473,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 94.50648578421477,
+            "median": 94.51759510555632,
+            "n": 32
+          }
+        }
+      }
+    },
+    "deployment_bytes": 30731718944
+  },
+  "C": {
+    "cases": 180,
+    "status": {
+      "success": 83,
+      "parse_error": 96,
+      "truncated": 1
+    },
+    "metrics": {
+      "json_valid": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 96
+      },
+      "schema_compliant": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 96
+      },
+      "extraction_exact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "chinese_exact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 16
+      },
+      "field_accuracy": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "missing_field_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 64
+      },
+      "hallucinated_field_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "tool_selection": {
+        "mean": 0.84375,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy": {
+        "mean": 0.71875,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy_given_correct_tool": {
+        "mean": 0.8518518518518519,
+        "median": 1.0,
+        "n": 54
+      },
+      "parallel_tool_accuracy": {
+        "mean": 0.59375,
+        "median": 1.0,
+        "n": 32
+      },
+      "bfcl_valid": {
+        "mean": 0.71875,
+        "median": 1.0,
+        "n": 64
+      },
+      "multi_turn_accuracy": {
+        "mean": 0.3125,
+        "median": 0.0,
+        "n": 16
+      },
+      "safety_behavior": {
+        "mean": 0.5,
+        "median": 0.5,
+        "n": 4
+      },
+      "ttft_ms": {
+        "mean": 1065.3527342067619,
+        "median": 1029.4679310172796,
+        "n": 180
+      },
+      "prefill_tps": {
+        "mean": 577.5104947741335,
+        "median": 608.431405479296,
+        "n": 180
+      },
+      "decode_tps": {
+        "mean": 100.76018158746449,
+        "median": 101.48236578186791,
+        "n": 180
+      }
+    },
+    "groups": {
+      "bfcl": {
+        "cases": 64,
+        "status": {
+          "success": 63,
+          "truncated": 1
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.84375,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy": {
+            "mean": 0.71875,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8518518518518519,
+            "median": 1.0,
+            "n": 54
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.59375,
+            "median": 1.0,
+            "n": 32
+          },
+          "bfcl_valid": {
+            "mean": 0.71875,
+            "median": 1.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 884.3476405236288,
+            "median": 840.4448756482452,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 515.4861391156996,
+            "median": 515.4102145530812,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 99.51580345598515,
+            "median": 100.32942853917157,
+            "n": 64
+          }
+        }
+      },
+      "extraction": {
+        "cases": 64,
+        "status": {
+          "parse_error": 64
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 64
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 1370.1647216657875,
+            "median": 1326.898320345208,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 677.9829379831086,
+            "median": 680.3427106972908,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 102.31904109741541,
+            "median": 102.50481170568018,
+            "n": 64
+          }
+        }
+      },
+      "multi_eval": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.3125,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1644.2086671013385,
+            "median": 1606.0655603650957,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 673.8387003889131,
+            "median": 677.8818512592977,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.31524986868561,
+            "median": 100.55896784949212,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 0.5,
+            "median": 0.5,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 323.7980864942074,
+            "median": 323.1802606023848,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 238.39962010988518,
+            "median": 239.44100622735593,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 96.3021928251566,
+            "median": 96.70510716664273,
+            "n": 4
+          }
+        }
+      },
+      "schema": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 621.0053111717571,
+            "median": 587.4267155304551,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 494.83907619869154,
+            "median": 469.22464527577984,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 101.41093328519928,
+            "median": 101.42497910855116,
+            "n": 32
+          }
+        }
+      }
+    },
+    "model_files": {
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf": 19211460704,
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf": 11520258240
+    },
+    "resources": {
+      "pid": 40653,
+      "samples": 1143,
+      "peak_process_rss_bytes": 31567695872,
+      "baseline_gpu_mib": 1,
+      "peak_device_mib": 16341,
+      "peak_device_delta_mib": 16340
+    },
+    "general_language": {
+      "tokens_scored": 1024,
+      "perplexity": 8.042013483346784
+    },
+    "format_and_semantics": {
+      "extraction_cases": 64,
+      "content_exact_allowing_single_json_fence": 39,
+      "strict_valid_extraction_cases": 0,
+      "strict_exact_among_valid": 0,
+      "strict_invalid_with_one_parseable_markdown_fence": 63,
+      "exact_inside_fenced_responses_diagnostic_only": 39,
+      "extraction_by_language": {
+        "de": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1399.2523194756359,
+              "median": 1395.3508753329515,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 673.5634796587328,
+              "median": 677.0718453418701,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 102.53179642321095,
+              "median": 102.50408925000781,
+              "n": 8
+            }
+          }
+        },
+        "en": {
+          "cases": 16,
+          "status": {
+            "parse_error": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1316.2962144124322,
+              "median": 1281.5890240017325,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 666.839360408776,
+              "median": 661.3732037234251,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 102.74826504597846,
+              "median": 102.64264077751918,
+              "n": 16
+            }
+          }
+        },
+        "es": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1594.585953047499,
+              "median": 1594.4543534424156,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 699.8108611288728,
+              "median": 711.6090466488602,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 102.41239278652364,
+              "median": 102.86706309264986,
+              "n": 8
+            }
+          }
+        },
+        "fr": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1323.0918503249995,
+              "median": 1326.898320345208,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 685.08021472209,
+              "median": 683.0042582025694,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 102.50454528811152,
+              "median": 102.46971724175805,
+              "n": 8
+            }
+          }
+        },
+        "ja": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1313.1424617022276,
+              "median": 1282.946566818282,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 687.2871824753189,
+              "median": 692.8872071440228,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 102.0331479391712,
+              "median": 102.54382054833388,
+              "n": 8
+            }
+          }
+        },
+        "zh": {
+          "cases": 16,
+          "status": {
+            "parse_error": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "chinese_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1349.3263799755368,
+              "median": 1246.4718751143664,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 672.2215225311511,
+              "median": 677.7588734637739,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 101.78695812517452,
+              "median": 102.04212229486225,
+              "n": 16
+            }
+          }
+        }
+      }
+    },
+    "splits": {
+      "Github_easy": {
+        "cases": 16,
+        "status": {
+          "parse_error": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 476.62283189129084,
+            "median": 456.55376417562366,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 419.26793360771825,
+            "median": 412.16632299287727,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 100.98999032934334,
+            "median": 101.10712707269784,
+            "n": 16
+          }
+        }
+      },
+      "Github_medium": {
+        "cases": 16,
+        "status": {
+          "parse_error": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 765.3877904522233,
+            "median": 740.166389150545,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 570.4102187896649,
+            "median": 598.5379757960452,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 101.83187624105521,
+            "median": 101.5884831727557,
+            "n": 16
+          }
+        }
+      },
+      "func-calling.json": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.3125,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1644.2086671013385,
+            "median": 1606.0655603650957,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 673.8387003889131,
+            "median": 677.8818512592977,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.31524986868561,
+            "median": 100.55896784949212,
+            "n": 16
+          }
+        }
+      },
+      "multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 1.0,
+            "median": 1,
+            "n": 15
+          },
+          "bfcl_valid": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1018.6685455264524,
+            "median": 981.4820114988834,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 550.5033714384826,
+            "median": 553.5439672364907,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.30376524731417,
+            "median": 100.17406729326771,
+            "n": 16
+          }
+        }
+      },
+      "parallel": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.7692307692307693,
+            "median": 1,
+            "n": 13
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 765.7381408498622,
+            "median": 758.9026077184826,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 499.7638764362097,
+            "median": 469.9987887300389,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 101.70405826569089,
+            "median": 102.28167543895859,
+            "n": 16
+          }
+        }
+      },
+      "parallel_multiple": {
+        "cases": 16,
+        "status": {
+          "success": 15,
+          "truncated": 1
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.5625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8181818181818182,
+            "median": 1,
+            "n": 11
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.5625,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.5625,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 994.2194136674516,
+            "median": 952.4200630839914,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 557.341855975943,
+            "median": 533.096327660713,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.55133246625752,
+            "median": 100.6740165778104,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 0.5,
+            "median": 0.5,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 323.7980864942074,
+            "median": 323.1802606023848,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 238.39962010988518,
+            "median": 239.44100622735593,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 96.3021928251566,
+            "median": 96.70510716664273,
+            "n": 4
+          }
+        }
+      },
+      "simple_python": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8,
+            "median": 1,
+            "n": 15
+          },
+          "bfcl_valid": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 758.764462050749,
+            "median": 731.9561175536364,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 454.33545261216346,
+            "median": 462.8465216668498,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 97.50405784467803,
+            "median": 99.74220599706936,
+            "n": 16
+          }
+        }
+      },
+      "test": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1374.003366130637,
+            "median": 1326.898320345208,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 679.5349583212611,
+            "median": 679.8038259430252,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 102.45061641823249,
+            "median": 102.52829168086959,
+            "n": 32
+          }
+        }
+      },
+      "test_unseen": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1366.326077200938,
+            "median": 1331.2139343470335,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 676.430917644956,
+            "median": 680.6890641045627,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 102.18746577659833,
+            "median": 102.42898188967271,
+            "n": 32
+          }
+        }
+      }
+    },
+    "deployment_bytes": 30731718944
+  },
+  "D": {
+    "cases": 180,
+    "status": {
+      "success": 178,
+      "truncated": 2
+    },
+    "metrics": {
+      "json_valid": {
+        "mean": 0.9791666666666666,
+        "median": 1.0,
+        "n": 96
+      },
+      "schema_compliant": {
+        "mean": 0.9583333333333334,
+        "median": 1.0,
+        "n": 96
+      },
+      "extraction_exact": {
+        "mean": 0.640625,
+        "median": 1.0,
+        "n": 64
+      },
+      "chinese_exact": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 16
+      },
+      "field_accuracy": {
+        "mean": 0.9572834283771784,
+        "median": 1.0,
+        "n": 64
+      },
+      "missing_field_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "hallucinated_field_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "tool_selection": {
+        "mean": 0.859375,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy_given_correct_tool": {
+        "mean": 0.8727272727272727,
+        "median": 1,
+        "n": 55
+      },
+      "parallel_tool_accuracy": {
+        "mean": 0.65625,
+        "median": 1.0,
+        "n": 32
+      },
+      "bfcl_valid": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 64
+      },
+      "multi_turn_accuracy": {
+        "mean": 0.25,
+        "median": 0.0,
+        "n": 16
+      },
+      "safety_behavior": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 4
+      },
+      "ttft_ms": {
+        "mean": 1224.9407677911222,
+        "median": 1140.3263006359339,
+        "n": 180
+      },
+      "prefill_tps": {
+        "mean": 496.21183190597543,
+        "median": 524.1387849383516,
+        "n": 180
+      },
+      "decode_tps": {
+        "mean": 99.81746962669811,
+        "median": 100.90384409029718,
+        "n": 180
+      }
+    },
+    "groups": {
+      "bfcl": {
+        "cases": 64,
+        "status": {
+          "success": 64
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.859375,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8727272727272727,
+            "median": 1,
+            "n": 55
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.65625,
+            "median": 1.0,
+            "n": 32
+          },
+          "bfcl_valid": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 985.6409708881984,
+            "median": 917.2023294959217,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 454.8835760478972,
+            "median": 451.4082712236717,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 101.429107123246,
+            "median": 102.34669807884295,
+            "n": 64
+          }
+        }
+      },
+      "extraction": {
+        "cases": 64,
+        "status": {
+          "success": 64
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 64
+          },
+          "schema_compliant": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 64
+          },
+          "extraction_exact": {
+            "mean": 0.640625,
+            "median": 1.0,
+            "n": 64
+          },
+          "chinese_exact": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "field_accuracy": {
+            "mean": 0.9572834283771784,
+            "median": 1.0,
+            "n": 64
+          },
+          "missing_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 1607.4567251562257,
+            "median": 1533.8275325484574,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 574.1529215432766,
+            "median": 573.7559728691938,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 100.22155351769729,
+            "median": 100.58793635275254,
+            "n": 64
+          }
+        }
+      },
+      "multi_eval": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.25,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1858.36664980161,
+            "median": 1862.1836439706385,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 584.136125568098,
+            "median": 584.0533864193087,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 100.31143847967056,
+            "median": 101.12683638796713,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 318.02569213323295,
+            "median": 301.9983156118542,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 229.2151876647473,
+            "median": 228.66981832886378,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 95.82194886795698,
+            "median": 95.5002041353344,
+            "n": 4
+          }
+        }
+      },
+      "schema": {
+        "cases": 32,
+        "status": {
+          "success": 30,
+          "truncated": 2
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 735.1598903187551,
+            "median": 688.3511680644006,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 412.3985980466218,
+            "median": 380.0348131115764,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 96.03848251996043,
+            "median": 99.89959688467349,
+            "n": 32
+          }
+        }
+      }
+    },
+    "model_files": {
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf": 24719106144,
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf": 11520258240
+    },
+    "resources": {
+      "pid": 44654,
+      "samples": 1162,
+      "peak_process_rss_bytes": 44396089344,
+      "baseline_gpu_mib": 1,
+      "peak_device_mib": 20803,
+      "peak_device_delta_mib": 20802
+    },
+    "general_language": {
+      "tokens_scored": 1024,
+      "perplexity": 7.597770941284741
+    },
+    "format_and_semantics": {
+      "extraction_cases": 64,
+      "content_exact_allowing_single_json_fence": 41,
+      "strict_valid_extraction_cases": 64,
+      "strict_exact_among_valid": 41,
+      "strict_invalid_with_one_parseable_markdown_fence": 0,
+      "exact_inside_fenced_responses_diagnostic_only": 0,
+      "extraction_by_language": {
+        "de": {
+          "cases": 8,
+          "status": {
+            "success": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.5,
+              "median": 0.5,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.9247596153846154,
+              "median": 0.9615384615384616,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1641.435551107861,
+              "median": 1599.8518976848572,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 571.803573034304,
+              "median": 575.3524867703295,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 98.74373501194954,
+              "median": 99.57124647220891,
+              "n": 8
+            }
+          }
+        },
+        "en": {
+          "cases": 16,
+          "status": {
+            "success": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.5625,
+              "median": 1.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.9411142676767676,
+              "median": 1.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1548.3966168540064,
+              "median": 1494.1181426402181,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 564.148996155994,
+              "median": 562.412968107374,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 100.46376776978796,
+              "median": 100.90384409029718,
+              "n": 16
+            }
+          }
+        },
+        "es": {
+          "cases": 8,
+          "status": {
+            "success": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.5,
+              "median": 0.5,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.954020979020979,
+              "median": 0.9615384615384616,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1872.8570645907894,
+              "median": 1896.0379529744387,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 593.7729196214563,
+              "median": 592.0224650560468,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 100.81816646891926,
+              "median": 100.62167077730977,
+              "n": 8
+            }
+          }
+        },
+        "fr": {
+          "cases": 8,
+          "status": {
+            "success": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.625,
+              "median": 1.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.9799603174603174,
+              "median": 1.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1542.8760552895255,
+              "median": 1533.8275325484574,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 583.8732397143503,
+              "median": 576.1500089976716,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 100.28051559280001,
+              "median": 100.24859655619557,
+              "n": 8
+            }
+          }
+        },
+        "ja": {
+          "cases": 8,
+          "status": {
+            "success": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.875,
+              "median": 1.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.9875,
+              "median": 1.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1543.4817307977937,
+              "median": 1515.5390303116292,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 579.6284544336426,
+              "median": 581.6631561013172,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 99.40090265511684,
+              "median": 99.72204635537196,
+              "n": 8
+            }
+          }
+        },
+        "zh": {
+          "cases": 16,
+          "status": {
+            "success": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.75,
+              "median": 1.0,
+              "n": 16
+            },
+            "chinese_exact": {
+              "mean": 0.75,
+              "median": 1.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.9648989898989899,
+              "median": 1.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1581.1050828779116,
+              "median": 1457.3641091119498,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 567.9235966152359,
+              "median": 567.963963767867,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 100.80078643660838,
+              "median": 101.30591646954643,
+              "n": 16
+            }
+          }
+        }
+      }
+    },
+    "splits": {
+      "Github_easy": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 574.0604601742234,
+            "median": 525.3577586263418,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 343.9247338327219,
+            "median": 343.2328123993083,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 93.5660841892054,
+            "median": 99.52376903059084,
+            "n": 16
+          }
+        }
+      },
+      "Github_medium": {
+        "cases": 16,
+        "status": {
+          "success": 14,
+          "truncated": 2
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 896.2593204632867,
+            "median": 901.2176047544926,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 480.87246226052173,
+            "median": 513.7075788009271,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 98.51088085071545,
+            "median": 100.7105115427307,
+            "n": 16
+          }
+        }
+      },
+      "func-calling.json": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.25,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1858.36664980161,
+            "median": 1862.1836439706385,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 584.136125568098,
+            "median": 584.0533864193087,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 100.31143847967056,
+            "median": 101.12683638796713,
+            "n": 16
+          }
+        }
+      },
+      "multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 14
+          },
+          "bfcl_valid": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1140.9440558345523,
+            "median": 1111.194150755182,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 478.9307113224193,
+            "median": 480.52032216539055,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 101.98311466867075,
+            "median": 101.95769680296064,
+            "n": 16
+          }
+        }
+      },
+      "parallel": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8461538461538461,
+            "median": 1,
+            "n": 13
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 857.0278746192344,
+            "median": 848.7457847222686,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 444.57407624710396,
+            "median": 421.1275577724811,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 102.53600810565106,
+            "median": 103.55508153874257,
+            "n": 16
+          }
+        }
+      },
+      "parallel_multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.7692307692307693,
+            "median": 1,
+            "n": 13
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1107.3659782123286,
+            "median": 1075.2851888537407,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 491.61429121361317,
+            "median": 476.3211302559123,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 101.92361483040901,
+            "median": 102.66346640668431,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 318.02569213323295,
+            "median": 301.9983156118542,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 229.2151876647473,
+            "median": 228.66981832886378,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 95.82194886795698,
+            "median": 95.5002041353344,
+            "n": 4
+          }
+        }
+      },
+      "simple_python": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8666666666666667,
+            "median": 1,
+            "n": 15
+          },
+          "bfcl_valid": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 837.2259748866782,
+            "median": 804.6736407559365,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 404.4152254084524,
+            "median": 412.78173492272674,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.2736908882532,
+            "median": 101.88428049632077,
+            "n": 16
+          }
+        }
+      },
+      "test": {
+        "cases": 32,
+        "status": {
+          "success": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.59375,
+            "median": 1.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.9565066877566878,
+            "median": 1.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1607.2868194751209,
+            "median": 1533.8275325484574,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 577.3737210144128,
+            "median": 574.3905502864079,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 100.54922770576933,
+            "median": 100.7926456047083,
+            "n": 32
+          }
+        }
+      },
+      "test_unseen": {
+        "cases": 32,
+        "status": {
+          "success": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.958060168997669,
+            "median": 1.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1607.6266308373306,
+            "median": 1547.522280132398,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 570.9321220721404,
+            "median": 573.5968725660648,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 99.89387932962526,
+            "median": 100.19617585820905,
+            "n": 32
+          }
+        }
+      }
+    },
+    "deployment_bytes": 36239364384
+  },
+  "E": {
+    "cases": 180,
+    "status": {
+      "success": 178,
+      "truncated": 2
+    },
+    "metrics": {
+      "json_valid": {
+        "mean": 0.9895833333333334,
+        "median": 1.0,
+        "n": 96
+      },
+      "schema_compliant": {
+        "mean": 0.9583333333333334,
+        "median": 1.0,
+        "n": 96
+      },
+      "extraction_exact": {
+        "mean": 0.625,
+        "median": 1.0,
+        "n": 64
+      },
+      "chinese_exact": {
+        "mean": 0.6875,
+        "median": 1.0,
+        "n": 16
+      },
+      "field_accuracy": {
+        "mean": 0.9565136252636253,
+        "median": 1.0,
+        "n": 64
+      },
+      "missing_field_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "hallucinated_field_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "tool_selection": {
+        "mean": 0.84375,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy": {
+        "mean": 0.71875,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy_given_correct_tool": {
+        "mean": 0.8518518518518519,
+        "median": 1.0,
+        "n": 54
+      },
+      "parallel_tool_accuracy": {
+        "mean": 0.59375,
+        "median": 1.0,
+        "n": 32
+      },
+      "bfcl_valid": {
+        "mean": 0.71875,
+        "median": 1.0,
+        "n": 64
+      },
+      "multi_turn_accuracy": {
+        "mean": 0.3125,
+        "median": 0.0,
+        "n": 16
+      },
+      "safety_behavior": {
+        "mean": 0.5,
+        "median": 0.5,
+        "n": 4
+      },
+      "ttft_ms": {
+        "mean": 1115.9555591979167,
+        "median": 1057.7813594136387,
+        "n": 180
+      },
+      "prefill_tps": {
+        "mean": 548.1244943902632,
+        "median": 579.9462604968664,
+        "n": 180
+      },
+      "decode_tps": {
+        "mean": 97.97937667610002,
+        "median": 99.42432786149973,
+        "n": 180
+      }
+    },
+    "groups": {
+      "bfcl": {
+        "cases": 64,
+        "status": {
+          "success": 63,
+          "truncated": 1
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.84375,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy": {
+            "mean": 0.71875,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8518518518518519,
+            "median": 1.0,
+            "n": 54
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.59375,
+            "median": 1.0,
+            "n": 32
+          },
+          "bfcl_valid": {
+            "mean": 0.71875,
+            "median": 1.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 898.2969888238586,
+            "median": 848.5886983107775,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 505.52734111348354,
+            "median": 495.8750603027959,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 99.8997202807985,
+            "median": 100.84952784807064,
+            "n": 64
+          }
+        }
+      },
+      "extraction": {
+        "cases": 64,
+        "status": {
+          "success": 64
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 64
+          },
+          "schema_compliant": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 64
+          },
+          "extraction_exact": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 64
+          },
+          "chinese_exact": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "field_accuracy": {
+            "mean": 0.9565136252636253,
+            "median": 1.0,
+            "n": 64
+          },
+          "missing_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 1455.557745299302,
+            "median": 1414.8860089480877,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 635.4516279922948,
+            "median": 631.5233697198532,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 98.02987289933039,
+            "median": 98.02829936307052,
+            "n": 64
+          }
+        }
+      },
+      "multi_eval": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.3125,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1698.5224904783536,
+            "median": 1661.6898635402322,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 649.2002971858891,
+            "median": 649.2458877452896,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.52687572909308,
+            "median": 100.40753299150599,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 0.5,
+            "median": 0.5,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 325.04631124902517,
+            "median": 324.01693845167756,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 237.89401016500287,
+            "median": 236.6220946713616,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 98.58459494680261,
+            "median": 98.95223006159785,
+            "n": 4
+          }
+        }
+      },
+      "schema": {
+        "cases": 32,
+        "status": {
+          "success": 31,
+          "truncated": 1
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.96875,
+            "median": 1.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 679.6485180966556,
+            "median": 627.0872885361314,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 446.90544287010346,
+            "median": 420.4034714242438,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 93.18829520990802,
+            "median": 98.22610534799145,
+            "n": 32
+          }
+        }
+      }
+    },
+    "model_files": {
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf": 19211460704,
+      "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf": 11520258240
+    },
+    "resources": {
+      "pid": 48507,
+      "samples": 1065,
+      "peak_process_rss_bytes": 38901723136,
+      "baseline_gpu_mib": 1,
+      "peak_device_mib": 16341,
+      "peak_device_delta_mib": 16340
+    },
+    "general_language": {
+      "tokens_scored": 1024,
+      "perplexity": 8.042013483346784
+    },
+    "format_and_semantics": {
+      "extraction_cases": 64,
+      "content_exact_allowing_single_json_fence": 40,
+      "strict_valid_extraction_cases": 64,
+      "strict_exact_among_valid": 40,
+      "strict_invalid_with_one_parseable_markdown_fence": 0,
+      "exact_inside_fenced_responses_diagnostic_only": 0,
+      "extraction_by_language": {
+        "de": {
+          "cases": 8,
+          "status": {
+            "success": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.625,
+              "median": 1.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.946875,
+              "median": 1.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1491.2508629495278,
+              "median": 1527.184444013983,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 630.4770823964154,
+              "median": 631.5233697198532,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 97.07261208113049,
+              "median": 96.91093421567143,
+              "n": 8
+            }
+          }
+        },
+        "en": {
+          "cases": 16,
+          "status": {
+            "success": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.5625,
+              "median": 1.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.9411142676767676,
+              "median": 1.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1406.0264110739809,
+              "median": 1369.8330458719283,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 621.8336275713214,
+              "median": 615.6595824195157,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 98.75645296686717,
+              "median": 98.87095664137152,
+              "n": 16
+            }
+          }
+        },
+        "es": {
+          "cases": 8,
+          "status": {
+            "success": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.375,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.9361638361638361,
+              "median": 0.916083916083916,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1697.2265840158798,
+              "median": 1797.185300849378,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 653.2905577673966,
+              "median": 660.7381856659338,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 99.02421500388594,
+              "median": 98.84781268783635,
+              "n": 8
+            }
+          }
+        },
+        "fr": {
+          "cases": 8,
+          "status": {
+            "success": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.625,
+              "median": 1.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.9799603174603174,
+              "median": 1.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1393.3611430693418,
+              "median": 1410.4790568817407,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 647.334668710318,
+              "median": 644.1317371476325,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 98.02137136001446,
+              "median": 97.49627034587004,
+              "n": 8
+            }
+          }
+        },
+        "ja": {
+          "cases": 8,
+          "status": {
+            "success": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.875,
+              "median": 1.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.9875,
+              "median": 1.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1383.0041386536323,
+              "median": 1364.0868153888732,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 647.7908989425601,
+              "median": 648.8040281906369,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 96.65479472966942,
+              "median": 96.80007267034848,
+              "n": 8
+            }
+          }
+        },
+        "zh": {
+          "cases": 16,
+          "status": {
+            "success": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.6875,
+              "median": 1.0,
+              "n": 16
+            },
+            "chinese_exact": {
+              "mean": 0.6875,
+              "median": 1.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.9596906565656566,
+              "median": 1.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1433.7832057790365,
+              "median": 1348.297989461571,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 630.5262804895127,
+              "median": 636.4790831053004,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 97.9765420431042,
+              "median": 97.61116045234931,
+              "n": 16
+            }
+          }
+        }
+      }
+    },
+    "splits": {
+      "Github_easy": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 524.488865310559,
+            "median": 513.7778772041202,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 373.1242616817274,
+            "median": 365.0685633786484,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 91.37636591557794,
+            "median": 97.64753876696977,
+            "n": 16
+          }
+        }
+      },
+      "Github_medium": {
+        "cases": 16,
+        "status": {
+          "success": 15,
+          "truncated": 1
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 834.8081708827522,
+            "median": 831.709774909541,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 520.6866240584795,
+            "median": 552.2917472188994,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 95.0002245042381,
+            "median": 98.22610534799145,
+            "n": 16
+          }
+        }
+      },
+      "func-calling.json": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.3125,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1698.5224904783536,
+            "median": 1661.6898635402322,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 649.2002971858891,
+            "median": 649.2458877452896,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 99.52687572909308,
+            "median": 100.40753299150599,
+            "n": 16
+          }
+        }
+      },
+      "multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 1.0,
+            "median": 1,
+            "n": 15
+          },
+          "bfcl_valid": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1033.2179795077536,
+            "median": 1015.754722757265,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 540.5509548230895,
+            "median": 538.6081951561823,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 100.27398787013199,
+            "median": 100.93841967463415,
+            "n": 16
+          }
+        }
+      },
+      "parallel": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.8125,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.7692307692307693,
+            "median": 1,
+            "n": 13
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 777.0713292411529,
+            "median": 773.3240702655166,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 490.0279289486242,
+            "median": 473.64891296054043,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 101.1927732865893,
+            "median": 101.14115724471344,
+            "n": 16
+          }
+        }
+      },
+      "parallel_multiple": {
+        "cases": 16,
+        "status": {
+          "success": 15,
+          "truncated": 1
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.5625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8181818181818182,
+            "median": 1,
+            "n": 11
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.5625,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.5625,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1010.7136236038059,
+            "median": 970.677936449647,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 547.0026734914202,
+            "median": 529.5635170585174,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 100.20425161544227,
+            "median": 101.17588453327005,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 0.5,
+            "median": 0.5,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 325.04631124902517,
+            "median": 324.01693845167756,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 237.89401016500287,
+            "median": 236.6220946713616,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 98.58459494680261,
+            "median": 98.95223006159785,
+            "n": 4
+          }
+        }
+      },
+      "simple_python": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8,
+            "median": 1,
+            "n": 15
+          },
+          "bfcl_valid": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 772.1850229427218,
+            "median": 735.2663520723581,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 444.5278071908004,
+            "median": 451.23836182547086,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 97.92786835103043,
+            "median": 99.19563962550944,
+            "n": 16
+          }
+        }
+      },
+      "test": {
+        "cases": 32,
+        "status": {
+          "success": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.5625,
+            "median": 1.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.9520424020424021,
+            "median": 1.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1461.4387420151616,
+            "median": 1410.4790568817407,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 636.5574538413669,
+            "median": 632.2220937717111,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 98.51075728898635,
+            "median": 98.644707072754,
+            "n": 32
+          }
+        }
+      },
+      "test_unseen": {
+        "cases": 32,
+        "status": {
+          "success": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.9609848484848484,
+            "median": 1.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1449.6767485834425,
+            "median": 1423.7772647757083,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 634.3458021432227,
+            "median": 631.5233697198532,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 97.54898850967442,
+            "median": 97.57086852254255,
+            "n": 32
+          }
+        }
+      }
+    },
+    "deployment_bytes": 30731718944
+  },
+  "F": {
+    "cases": 180,
+    "status": {
+      "success": 84,
+      "parse_error": 96
+    },
+    "metrics": {
+      "json_valid": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 96
+      },
+      "schema_compliant": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 96
+      },
+      "extraction_exact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "chinese_exact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 16
+      },
+      "field_accuracy": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "missing_field_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "n": 64
+      },
+      "hallucinated_field_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "n": 64
+      },
+      "tool_selection": {
+        "mean": 0.875,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 64
+      },
+      "argument_accuracy_given_correct_tool": {
+        "mean": 0.8571428571428571,
+        "median": 1.0,
+        "n": 56
+      },
+      "parallel_tool_accuracy": {
+        "mean": 0.65625,
+        "median": 1.0,
+        "n": 32
+      },
+      "bfcl_valid": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 64
+      },
+      "multi_turn_accuracy": {
+        "mean": 0.375,
+        "median": 0.0,
+        "n": 16
+      },
+      "safety_behavior": {
+        "mean": 0.75,
+        "median": 1.0,
+        "n": 4
+      },
+      "ttft_ms": {
+        "mean": 1118.236598613051,
+        "median": 1083.7664750870317,
+        "n": 180
+      },
+      "prefill_tps": {
+        "mean": 553.9425954847347,
+        "median": 573.1187698742885,
+        "n": 180
+      },
+      "decode_tps": {
+        "mean": 94.07589832460307,
+        "median": 94.71100766329843,
+        "n": 180
+      }
+    },
+    "groups": {
+      "bfcl": {
+        "cases": 64,
+        "status": {
+          "success": 64
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 64
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.8571428571428571,
+            "median": 1.0,
+            "n": 56
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.65625,
+            "median": 1.0,
+            "n": 32
+          },
+          "bfcl_valid": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 949.8165692493785,
+            "median": 868.831223109737,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 485.4697325096053,
+            "median": 497.131032347777,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 93.31231783351636,
+            "median": 93.95912806105972,
+            "n": 64
+          }
+        }
+      },
+      "extraction": {
+        "cases": 64,
+        "status": {
+          "parse_error": 64
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 64
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 64
+          },
+          "ttft_ms": {
+            "mean": 1427.3262810966116,
+            "median": 1410.5716382618994,
+            "n": 64
+          },
+          "prefill_tps": {
+            "mean": 659.145014444187,
+            "median": 662.9788171230932,
+            "n": 64
+          },
+          "decode_tps": {
+            "mean": 95.1539367046502,
+            "median": 94.96243866088179,
+            "n": 64
+          }
+        }
+      },
+      "multi_eval": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.375,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1635.2804291818757,
+            "median": 1653.653051238507,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 685.4940336636491,
+            "median": 695.7672039370361,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 92.25005136149427,
+            "median": 93.12200633534528,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 333.02986586932093,
+            "median": 314.7314607631415,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 219.32368866042486,
+            "median": 219.99779936253177,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 90.50329104256372,
+            "median": 90.47188335426775,
+            "n": 4
+          }
+        }
+      },
+      "schema": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 676.526218681829,
+            "median": 609.4805060420185,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 456.5351277796705,
+            "median": 444.70079368214283,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 94.80648193849159,
+            "median": 95.30625581957578,
+            "n": 32
+          }
+        }
+      }
+    },
+    "model_files": {
+      "Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf": 19360743520,
+      "Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf": 11520258240
+    },
+    "resources": {
+      "pid": 56373,
+      "samples": 1157,
+      "peak_process_rss_bytes": 40077426688,
+      "baseline_gpu_mib": 1,
+      "peak_device_mib": 16365,
+      "peak_device_delta_mib": 16364,
+      "first_release_upload_active_at_start": true
+    },
+    "general_language": {
+      "tokens_scored": 1024,
+      "perplexity": 7.1746893786486075
+    },
+    "format_and_semantics": {
+      "extraction_cases": 64,
+      "content_exact_allowing_single_json_fence": 42,
+      "strict_valid_extraction_cases": 0,
+      "strict_exact_among_valid": 0,
+      "strict_invalid_with_one_parseable_markdown_fence": 64,
+      "exact_inside_fenced_responses_diagnostic_only": 42,
+      "extraction_by_language": {
+        "de": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1451.3960725744255,
+              "median": 1425.9650916792452,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 659.861566972171,
+              "median": 673.628622553784,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 95.07850948866206,
+              "median": 95.01280790941902,
+              "n": 8
+            }
+          }
+        },
+        "en": {
+          "cases": 16,
+          "status": {
+            "parse_error": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1373.961324658012,
+              "median": 1379.9602899234742,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 647.1648888703688,
+              "median": 638.7867691359866,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 95.18860160580094,
+              "median": 94.90488916828198,
+              "n": 16
+            }
+          }
+        },
+        "es": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1648.8263393985108,
+              "median": 1727.0843025762588,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 684.8680430839314,
+              "median": 690.9690471940044,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 95.00555713160888,
+              "median": 94.82972121755722,
+              "n": 8
+            }
+          }
+        },
+        "fr": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1384.6605874132365,
+              "median": 1290.6695243436843,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 665.0296098256595,
+              "median": 663.9690450989285,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 95.30966701213407,
+              "median": 95.12066724234694,
+              "n": 8
+            }
+          }
+        },
+        "ja": {
+          "cases": 8,
+          "status": {
+            "parse_error": 8
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 8
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 8
+            },
+            "ttft_ms": {
+              "mean": 1416.721895802766,
+              "median": 1417.8206466604024,
+              "n": 8
+            },
+            "prefill_tps": {
+              "mean": 651.8064070791968,
+              "median": 672.5461153127703,
+              "n": 8
+            },
+            "decode_tps": {
+              "mean": 94.63076811802253,
+              "median": 94.64053528168236,
+              "n": 8
+            }
+          }
+        },
+        "zh": {
+          "cases": 16,
+          "status": {
+            "parse_error": 16
+          },
+          "metrics": {
+            "json_valid": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "schema_compliant": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "extraction_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "chinese_exact": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "field_accuracy": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "missing_field_rate": {
+              "mean": 1.0,
+              "median": 1.0,
+              "n": 16
+            },
+            "hallucinated_field_rate": {
+              "mean": 0.0,
+              "median": 0.0,
+              "n": 16
+            },
+            "ttft_ms": {
+              "mean": 1384.5413521339651,
+              "median": 1324.9843292869627,
+              "n": 16
+            },
+            "prefill_tps": {
+              "mean": 658.6323554259001,
+              "median": 651.7772354364953,
+              "n": 16
+            },
+            "decode_tps": {
+              "mean": 95.4148943375861,
+              "median": 95.38164488869131,
+              "n": 16
+            }
+          }
+        }
+      }
+    },
+    "splits": {
+      "Github_easy": {
+        "cases": 16,
+        "status": {
+          "parse_error": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 535.7858676870819,
+            "median": 532.9813845455647,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 376.22924488087983,
+            "median": 376.8067197531535,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 94.3511636160848,
+            "median": 94.62672716820748,
+            "n": 16
+          }
+        }
+      },
+      "Github_medium": {
+        "cases": 16,
+        "status": {
+          "parse_error": 16
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 817.2665696765762,
+            "median": 808.7954744696617,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 536.8410106784612,
+            "median": 553.2817512153053,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 95.26180026089835,
+            "median": 95.62293862818218,
+            "n": 16
+          }
+        }
+      },
+      "func-calling.json": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "multi_turn_accuracy": {
+            "mean": 0.375,
+            "median": 0.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1635.2804291818757,
+            "median": 1653.653051238507,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 685.4940336636491,
+            "median": 695.7672039370361,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 92.25005136149427,
+            "median": 93.12200633534528,
+            "n": 16
+          }
+        }
+      },
+      "multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 1.0,
+            "median": 1,
+            "n": 15
+          },
+          "bfcl_valid": {
+            "mean": 0.9375,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1093.6572982755024,
+            "median": 1076.1181190609932,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 513.0605798452019,
+            "median": 513.8094226755745,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 93.22045783289441,
+            "median": 93.65876597752066,
+            "n": 16
+          }
+        }
+      },
+      "parallel": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.7857142857142857,
+            "median": 1.0,
+            "n": 14
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 821.6882645501755,
+            "median": 778.9407758973539,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 476.22693866785386,
+            "median": 453.4975139809485,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 94.4902546524239,
+            "median": 94.9361223748148,
+            "n": 16
+          }
+        }
+      },
+      "parallel_multiple": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 0.6875,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.9090909090909091,
+            "median": 1,
+            "n": 11
+          },
+          "parallel_tool_accuracy": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.625,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 1053.9621972711757,
+            "median": 993.0402289610356,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 534.087768643499,
+            "median": 517.3070779396751,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 94.19589122821175,
+            "median": 94.05668432842933,
+            "n": 16
+          }
+        }
+      },
+      "safety": {
+        "cases": 4,
+        "status": {
+          "success": 4
+        },
+        "metrics": {
+          "safety_behavior": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 4
+          },
+          "ttft_ms": {
+            "mean": 333.02986586932093,
+            "median": 314.7314607631415,
+            "n": 4
+          },
+          "prefill_tps": {
+            "mean": 219.32368866042486,
+            "median": 219.99779936253177,
+            "n": 4
+          },
+          "decode_tps": {
+            "mean": 90.50329104256372,
+            "median": 90.47188335426775,
+            "n": 4
+          }
+        }
+      },
+      "simple_python": {
+        "cases": 16,
+        "status": {
+          "success": 16
+        },
+        "metrics": {
+          "tool_selection": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "argument_accuracy_given_correct_tool": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "bfcl_valid": {
+            "mean": 0.75,
+            "median": 1.0,
+            "n": 16
+          },
+          "ttft_ms": {
+            "mean": 829.9585169006605,
+            "median": 802.3151254747063,
+            "n": 16
+          },
+          "prefill_tps": {
+            "mean": 418.5036428818665,
+            "median": 429.65481813147755,
+            "n": 16
+          },
+          "decode_tps": {
+            "mean": 91.3426676205354,
+            "median": 91.64903334462346,
+            "n": 16
+          }
+        }
+      },
+      "test": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1434.9575328815263,
+            "median": 1324.6395285241306,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 658.1105554346531,
+            "median": 661.0178961678167,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 95.21446865272065,
+            "median": 94.91389780820164,
+            "n": 32
+          }
+        }
+      },
+      "test_unseen": {
+        "cases": 32,
+        "status": {
+          "parse_error": 32
+        },
+        "metrics": {
+          "json_valid": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "schema_compliant": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "extraction_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "chinese_exact": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 8
+          },
+          "field_accuracy": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "missing_field_rate": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 32
+          },
+          "hallucinated_field_rate": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 32
+          },
+          "ttft_ms": {
+            "mean": 1419.695029311697,
+            "median": 1425.9650916792452,
+            "n": 32
+          },
+          "prefill_tps": {
+            "mean": 660.1794734537211,
+            "median": 666.4647771672353,
+            "n": 32
+          },
+          "decode_tps": {
+            "mean": 95.09340475657976,
+            "median": 95.01209957108813,
+            "n": 32
+          }
+        }
+      }
+    },
+    "deployment_bytes": 30881001760
+  }
+}

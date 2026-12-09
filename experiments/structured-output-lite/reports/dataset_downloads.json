@@ -1,0 +1,169 @@
+[
+  {
+    "repo": "LiquidAI/structured-extraction",
+    "revision": "8e75ddc465f0785ff1030eb2e0aecfce695e3130",
+    "file": "train.parquet",
+    "sha256": "8e8e9af197dc11b2cb4968ae3c5f77a1da6873aa02401e50d88bd648457f4917",
+    "git_blob_sha1": "b45f7671d9fff86b8aa15ed4ded0d30e957f4cd5",
+    "size": 6936652,
+    "license": "apache-2.0",
+    "candidates": [
+      "https://modelscope.cn/datasets/LiquidAI/structured-extraction/resolve/cbf55fce629112f26a34dc5de31a39ede2bf5972/train.parquet",
+      "https://hf-mirror.com/datasets/LiquidAI/structured-extraction/resolve/8e75ddc465f0785ff1030eb2e0aecfce695e3130/train.parquet",
+      "https://huggingface.co/datasets/LiquidAI/structured-extraction/resolve/8e75ddc465f0785ff1030eb2e0aecfce695e3130/train.parquet"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "LiquidAI/structured-extraction",
+    "revision": "8e75ddc465f0785ff1030eb2e0aecfce695e3130",
+    "file": "test.parquet",
+    "sha256": "f1b352868c0caf86ed8a0e32946bc691389655338999c8782c2b3196acafb80c",
+    "git_blob_sha1": "f844418c3f7098078158e065881e7368b214af4a",
+    "size": 605150,
+    "license": "apache-2.0",
+    "candidates": [
+      "https://modelscope.cn/datasets/LiquidAI/structured-extraction/resolve/cbf55fce629112f26a34dc5de31a39ede2bf5972/test.parquet",
+      "https://hf-mirror.com/datasets/LiquidAI/structured-extraction/resolve/8e75ddc465f0785ff1030eb2e0aecfce695e3130/test.parquet",
+      "https://huggingface.co/datasets/LiquidAI/structured-extraction/resolve/8e75ddc465f0785ff1030eb2e0aecfce695e3130/test.parquet"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "LiquidAI/structured-extraction",
+    "revision": "8e75ddc465f0785ff1030eb2e0aecfce695e3130",
+    "file": "test_unseen.parquet",
+    "sha256": "ab47c57935e6b1d742b925b544d7564282fb43996276e7053109fc54ca44c5cb",
+    "git_blob_sha1": "42af51994f89cf97520b9c0ead67361439ecb8e5",
+    "size": 359120,
+    "license": "apache-2.0",
+    "candidates": [
+      "https://modelscope.cn/datasets/LiquidAI/structured-extraction/resolve/cbf55fce629112f26a34dc5de31a39ede2bf5972/test_unseen.parquet",
+      "https://hf-mirror.com/datasets/LiquidAI/structured-extraction/resolve/8e75ddc465f0785ff1030eb2e0aecfce695e3130/test_unseen.parquet",
+      "https://huggingface.co/datasets/LiquidAI/structured-extraction/resolve/8e75ddc465f0785ff1030eb2e0aecfce695e3130/test_unseen.parquet"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "NousResearch/hermes-function-calling-v1",
+    "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+    "file": "func-calling-singleturn.json",
+    "sha256": "fb2df9fe3f295dfd65b223c2dbf04d6b90006357d737f8f8927749f0bea09527",
+    "git_blob_sha1": "79eef95f1925d916704f79fc9c472d175fe75ebb",
+    "size": 17793686,
+    "license": "apache-2.0",
+    "candidates": [
+      "https://modelscope.cn/datasets/NousResearch/hermes-function-calling-v1/resolve/6369d0fd3b51e1653fab2098eaf1fde83fc748aa/func-calling-singleturn.json",
+      "https://hf-mirror.com/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/func-calling-singleturn.json",
+      "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/func-calling-singleturn.json"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "NousResearch/hermes-function-calling-v1",
+    "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+    "file": "func-calling.json",
+    "sha256": "769478035a886678d525d057ea66e3fd1e247f43e35c8d6d7cc866e080b6742b",
+    "git_blob_sha1": "e4cc10ea808a6a89d8b3abed4b5f72a0172e6205",
+    "size": 20554130,
+    "license": "apache-2.0",
+    "candidates": [
+      "https://modelscope.cn/datasets/NousResearch/hermes-function-calling-v1/resolve/6369d0fd3b51e1653fab2098eaf1fde83fc748aa/func-calling.json",
+      "https://hf-mirror.com/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/func-calling.json",
+      "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/func-calling.json"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "NousResearch/hermes-function-calling-v1",
+    "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+    "file": "json-mode-singleturn.json",
+    "sha256": null,
+    "git_blob_sha1": "56a2c83ab950a55f1619c95827d80643b1d5aa66",
+    "size": 2953007,
+    "license": "apache-2.0",
+    "candidates": [
+      "https://hf-mirror.com/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/json-mode-singleturn.json",
+      "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/json-mode-singleturn.json"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "NousResearch/hermes-function-calling-v1",
+    "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+    "file": "json-mode-agentic.json",
+    "sha256": null,
+    "git_blob_sha1": "a746d9352cfd507f08243b5406c7fe0d5f85f724",
+    "size": 5019263,
+    "license": "apache-2.0",
+    "candidates": [
+      "https://hf-mirror.com/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/json-mode-agentic.json",
+      "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/json-mode-agentic.json"
+    ],
+    "source": "https://hf-mirror.com/datasets/NousResearch/hermes-function-calling-v1/resolve/dae3e1d28cfbcf4b915c04ea1e072030529b4bda/json-mode-agentic.json"
+  },
+  {
+    "repo": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "file": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "git_blob_sha1": "f0ce4bc13873f9e74671a2fbf874f54f85110fc1",
+    "size": 6357543,
+    "license": [
+      "cc-by-sa-3.0",
+      "gfdl"
+    ],
+    "candidates": [
+      "https://modelscope.cn/datasets/Salesforce/wikitext/resolve/49eb824fa289f9af1597ce71d505a9c21a1e1a63/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "https://hf-mirror.com/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "file": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "git_blob_sha1": "6ba58cb2514e5816aa401f841c34a0e3a6b727b4",
+    "size": 732610,
+    "license": [
+      "cc-by-sa-3.0",
+      "gfdl"
+    ],
+    "candidates": [
+      "https://modelscope.cn/datasets/Salesforce/wikitext/resolve/49eb824fa289f9af1597ce71d505a9c21a1e1a63/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "https://hf-mirror.com/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "epfl-dlab/JSONSchemaBench",
+    "revision": "5bd0f4640badc6f3f02df796421d21cb0ca0b141",
+    "file": "Github_easy/test-00000-of-00001.parquet",
+    "sha256": "beed5774561ad3e2737685ba00d2c04f88a54417266dd68878a9c44470f967ed",
+    "git_blob_sha1": "e2537873828386afcdbc9698eb45d0d58f8f845e",
+    "size": 152538,
+    "license": "mit",
+    "candidates": [
+      "https://hf-mirror.com/datasets/epfl-dlab/JSONSchemaBench/resolve/5bd0f4640badc6f3f02df796421d21cb0ca0b141/Github_easy/test-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/epfl-dlab/JSONSchemaBench/resolve/5bd0f4640badc6f3f02df796421d21cb0ca0b141/Github_easy/test-00000-of-00001.parquet"
+    ],
+    "source": "local cache"
+  },
+  {
+    "repo": "epfl-dlab/JSONSchemaBench",
+    "revision": "5bd0f4640badc6f3f02df796421d21cb0ca0b141",
+    "file": "Github_medium/test-00000-of-00001.parquet",
+    "sha256": "75faffa85c98edf2db596e3e1d2b5bf580b864389f578599c38c6512daf9854d",
+    "git_blob_sha1": "517d3eedb9a3ba1b0410f3281623e8516015b28a",
+    "size": 426714,
+    "license": "mit",
+    "candidates": [
+      "https://hf-mirror.com/datasets/epfl-dlab/JSONSchemaBench/resolve/5bd0f4640badc6f3f02df796421d21cb0ca0b141/Github_medium/test-00000-of-00001.parquet",
+      "https://huggingface.co/datasets/epfl-dlab/JSONSchemaBench/resolve/5bd0f4640badc6f3f02df796421d21cb0ca0b141/Github_medium/test-00000-of-00001.parquet"
+    ],
+    "source": "local cache"
+  }
+]

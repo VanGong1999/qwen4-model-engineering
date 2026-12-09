@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GGUF、Block Quantization 与误差</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/09-gguf-and-quantization.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>GGUF、Block Quantization 与误差</h1>
+<article><h2 id="ggufblock-quantization-与误差">GGUF、Block Quantization 与误差</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>区分浮点、整数和容器布局，实测 INT4/INT8 的权重、输出和方向误差。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>改文件布局与改数值映射是不同操作。块编码让多数矩阵变换不能用原始字节重排代替。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>IEEE FP32 指数/尾数为 8/23 位，FP16 为 5/10，BF16 为 8/7，另各有 1 个符号位。INT4/INT8 使用整数码及尺度，实际 GGUF 混合量化可有组级参数和非均匀码表。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>qmax=2ᵇ⁻¹−1；s=max|Wblock|/qmax；q=clip(round(W/s),±qmax)；Ŵ=sq；MSE=mean((Ŵ−W)²)；Δy=X(Ŵ−W)ᵀ。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>b 为位宽，s 为块 scale，q 为整数编码，Ŵ 为去量化近似。X 决定输出误差的方向和大小。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>块 (−4,1,4) 用 INT4，s=4/7，q=(−7,2,7)，重构 (−4,8/7,4)，MSE=1/147。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>W [32,64]，32 元素一块，scale [64,1]，codes [64,32]，输出 [256,32]。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>模拟 INT4 的代码放在 int8 容器。GGUF 实际打包按类型读取块字节。mmap 按页映射，流式处理应按块边界对齐并校验摘要。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/model.py">模型与 Hook</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/geometry.py">数学函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/evaluation.py">评估函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">完整实验模块</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">可运行入口</a></p>
+<p>当前实验函数的完整实现如下，依赖由上方完整模块导入。</p>
+<pre><code>def quantization_study(g, previous):
+    weight = torch.randn(32, 64, generator=g, dtype=torch.float64)
+    inputs = torch.randn(256, 64, generator=g, dtype=weight.dtype)
+    target = inputs @ weight.T
+    truth = unit(torch.randn(64, generator=g, dtype=weight.dtype))
+    f = truth + 0.4 * inputs[:128]
+    c = -truth + 0.4 * inputs[128:]
+    rows = []
+    for bits in (4,8):
+        fake_weight, scales, codes = symmetric_quantize(weight, bits)
+        qf, _, _ = symmetric_quantize(f, bits)
+        qc, _, _ = symmetric_quantize(c, bits)
+        error = fake_weight - weight
+        output_error = inputs @ fake_weight.T - target
+        rows.append({&quot;bits&quot;:bits, &quot;weight_shape&quot;:list(weight.shape), &quot;scale_shape&quot;:list(scales.shape),
+                     &quot;code_range&quot;:[int(codes.min()),int(codes.max())],
+                     &quot;weight_mse&quot;:error.square().mean().item(), &quot;weight_cosine&quot;:F.cosine_similarity(weight.flatten(),fake_weight.flatten(),dim=0).item(),
+                     &quot;weight_max_abs_error&quot;:error.abs().max().item(), &quot;output_rmse&quot;:output_error.square().mean().sqrt().item(),
+                     &quot;output_max_abs_error&quot;:output_error.abs().max().item(),
+                     &quot;direction_cosine&quot;:(difference_of_means(qf,qc) @ truth).item(),
+                     &quot;direction_cosine_unquantized&quot;:(difference_of_means(f,c) @ truth).item(),
+                     &quot;error_sample&quot;:error.flatten()[:256].tolist()})
+    meta, inventory = None, None
+    if previous and (previous / &quot;gguf_metadata.json&quot;).is_file() and (previous / &quot;tensor_inventory.csv&quot;).is_file():
+        shards = json.loads((previous/&quot;gguf_metadata.json&quot;).read_text())
+        with (previous/&quot;tensor_inventory.csv&quot;).open() as source:
+            tensors = list(csv.DictReader(source))
+        counts = Counter(row[&quot;quantization&quot;] for row in tensors)
+        meta = [{&quot;shard&quot;:x[&quot;shard&quot;], &quot;architecture&quot;:x[&quot;fields&quot;].get(&quot;general.architecture&quot;),
+                 &quot;tensor_count&quot;:x[&quot;fields&quot;].get(&quot;GGUF.tensor_count&quot;),&quot;bytes&quot;:x[&quot;file_bytes&quot;]} for x in shards]
+        inventory = {&quot;tensor_count&quot;:len(tensors), &quot;quantizations&quot;:dict(counts), &quot;first_tensor&quot;:tensors[0]}
+    return {&quot;quantized&quot;:rows, &quot;read_only_metadata&quot;:meta, &quot;inventory&quot;:inventory}</code></pre>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>只读上一项目 metadata 和 inventory，用独立随机矩阵和合成激活测权重、乘积和方向误差。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<pre><code>bash experiments/run_mac.sh</code></pre>
+<p>该命令复跑十组。当前章节读取 outputs/metrics/09.json。远端运行参数见 <a href="representation-readme.html">README</a>。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<p>Mac M4 CPU · PyTorch 2.8.0 · seed 20261209。<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/09.json">Mac CPU JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/09.json">RTX 4090 JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">CPU 日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">CUDA 日志</a></p>
+<div class="table-scroll"><table><thead><tr><th>位宽</th><th>MSE</th><th>余弦</th><th>最大绝对误差</th><th>输出 RMSE</th><th>估计方向余弦</th></tr></thead><tbody>
+<tr><td>4</td><td>0.0090703</td><td>0.99546</td><td>0.24428</td><td>0.75956</td><td>0.98635</td></tr>
+<tr><td>8</td><td>2.7766e-05</td><td>0.99999</td><td>0.013069</td><td>0.042055</td><td>0.98596</td></tr>
+</tbody></table></div>
+<p>真实只读库存共 912 个张量，量化类型统计 {&#x27;F32&#x27;: 335, &#x27;Q8_0&#x27;: 412, &#x27;F16&#x27;: 1, &#x27;BF16&#x27;: 24, &#x27;Q4_K&#x27;: 48, &#x27;Q5_K&#x27;: 65, &#x27;Q6_K&#x27;: 25, &#x27;IQ4_NL&#x27;: 2}。</p>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/09-quantization-c0658e19.png" alt="本节实测图" loading="lazy"></p>
+<p><a href="../assets/09-quantization-e00e9593.svg">SVG 原图</a></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>较低 MSE 不保证任意输入方向的误差小。实际库存的量化类型多，模拟结果不能当作 Q4_K 的误差。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>把 INT4 当 FP4，或把文件名里的量化类型理解为所有张量同类型。对原始量化位串做矩阵算术会破坏编码。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>比较量化前后的估计方向，固定层、样本、token、dtype，并检查跨子集或 seed 稳定性。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>剪枝可沿专家轴复制原有量化块并更新 GGUF 元数据。一般矩阵变换跨元素运算，通常需去量化、计算、再量化。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<p>为什么移动一整个专家可以复制字节，列投影却通常不能？前者保留块内编码，后者会改变块内值和尺度。</p>
+<h2 id="19-练习">19 练习</h2>
+<p>给单块注入一个 20 倍离群值，再试不同 block_size，比较同一块内常规值的误差。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>依次检查布局、数值和行为，避免把简单模拟当产品格式。</p></article></main></body></html>

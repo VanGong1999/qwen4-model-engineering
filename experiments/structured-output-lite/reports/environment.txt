@@ -1,0 +1,52 @@
+2026-12-09T03:50:48Z
+835bcdb2c524
+Linux 835bcdb2c524 5.15.0-161-generic #171-Ubuntu SMP Sat Oct 11 08:17:01 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+15
+               total        used        free      shared  buff/cache   available
+Mem:           755Gi        74Gi        13Gi       189Mi       667Gi       675Gi
+Swap:             0B          0B          0B
+Container memory.max 64424509440
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  100G   12G   89G  12% /data
+Filesystem        1B-blocks        Used   Available Use% Mounted on
+/dev/nvme0n1p1 107374182400 11869040640 95505141760  12% /data
+NAME          SIZE FSTYPE
+loop0          74M 
+loop1        63.8M 
+loop2        63.8M 
+loop3          74M 
+loop4        32.5M 
+loop5       115.2M 
+loop6          74M 
+loop7        44.7M 
+loop8       116.6M 
+sda         446.1G 
+├─sda1          4G 
+├─sda2          1M 
+└─sda3      442.1G 
+nvme0n1         7T 
+└─nvme0n1p1     7T 
+name, driver_version, memory.total [MiB], memory.used [MiB]
+NVIDIA GeForce RTX 4090, 570.86.10, 24564 MiB, 1 MiB
+Python 3.11.13
+2.7.1+cu128 12.8 True
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Jan_15_19:20:09_PST_2025
+Cuda compilation tools, release 12.8, V12.8.61
+Build cuda_12.8.r12.8/compiler.35404655_0
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+cmake version 4.0.2
+git version 2.34.1

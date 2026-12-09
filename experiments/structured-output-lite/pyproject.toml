@@ -1,0 +1,14 @@
+[project]
+name = "qwen4-structured-output-lite"
+version = "0.1.0"
+description = "Task-aware GGUF MoE expert pruning and deterministic evaluation for Qwen4"
+requires-python = ">=3.11"
+dependencies = ["numpy", "jsonschema", "pyarrow", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+upload = ["modelscope-hub"]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts", "third_party/llama.cpp/gguf-py", "third_party/moep/src"]
+testpaths = ["tests"]

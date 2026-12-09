@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>项目说明与复现</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/README.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>项目说明与复现</h1>
+<article><h2 id="llm-表征工程实验室">LLM 表征工程实验室</h2>
+<p>面向已经做过 MoE 剪枝与 GGUF 校验、希望系统理解残差流和激活干预的学习者。十组实验使用随机初始化的小 Transformer、合成张量、独立随机线性层和无害的人工风格标签。真实 StructuredOutput-Lite 资料仅作为 GGUF 元数据和历史评分的只读来源。</p>
+<p><a href="representation-docs-00-learning-roadmap.html">课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">离线互动网站</a> · <a href="representation-docs-12-experiment-summary.html">实验总结</a> · <a href="representation-docs-13-interview-questions.html">面试题</a> · <a href="representation-docs-status.html">执行验收</a> · <a href="../assets/representation-engineering-lab-a8338d27.pdf">41 页中文 PDF</a></p>
+<h2 id="在-mac-上复现">在 Mac 上复现</h2>
+<p>双击打开 visualization/index.html 可离线使用十四个交互模块。各模块能切换 Mac M4 CPU 和 RTX 4090 的实际记录；余弦和二维投影明确标注为浏览器教学模拟。</p>
+<pre><code>bash experiments/run_mac.sh
+bash experiments/run_mac.sh test
+python3 -m experiments.build_viewer
+python3 -m experiments.build_lessons</code></pre>
+<p>启动脚本优先复用 SSD 相邻项目的现有 Python，也可用 PYTHON 指向已有解释器。已在这台 Mac 上验证了可直接引用 UV 已展开的 PyTorch 2.8.0 缓存，脚本会寻找与解释器兼容的缓存，无需重新安装 PyTorch。生成的图表和摘要写入本项目 outputs；源缓存和旧项目不变。若已有可用的 PyTorch 环境，可运行如下命令。</p>
+<pre><code>python -m experiments.run --device cpu
+python -m pytest -q -p no:cacheprovider</code></pre>
+<p>如果每次复跑要保留已交付的基准记录，请给 run_mac.sh 传入 --output outputs/my-run。远端曾复用已有 Python 3.11 和 PyTorch 2.7.1+cu128。下列命令是远端复现示例，当前学习不依赖远端。</p>
+<pre><code>python -m experiments.run --device auto --output outputs/remote --no-figures
+LAB_TEST_METRICS=outputs/remote/metrics python -m pytest -q -p no:cacheprovider</code></pre>
+<h2 id="十个实验与中文章节">十个实验与中文章节</h2>
+<div class="table-scroll"><table><thead><tr><th>实验</th><th>章节</th><th>CSV</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="representation-docs-01-transformer-residual-stream.html">Transformer 残差流</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/shapes.csv">Shapes</a></td></tr>
+<tr><td>2</td><td><a href="representation-docs-02-activation-hooks.html">Activation Hook</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/activations.csv">激活</a></td></tr>
+<tr><td>3</td><td><a href="representation-docs-03-representation-directions.html">方向估计与 PCA</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/direction.csv">方向试验</a></td></tr>
+<tr><td>4</td><td><a href="representation-docs-04-vector-projection.html">向量投影</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/projection.csv">投影校验</a></td></tr>
+<tr><td>5</td><td><a href="representation-docs-05-activation-steering.html">Activation Steering</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/steering.csv">强度和层</a></td></tr>
+<tr><td>6</td><td><a href="representation-docs-06-weight-orthogonalization.html">玩具 Linear 正交化</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/weight_maps.csv">矩阵检查</a></td></tr>
+<tr><td>7</td><td><a href="representation-docs-07-kl-divergence.html">KL Divergence</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/kl.csv">温度与 KL</a></td></tr>
+<tr><td>8</td><td><a href="representation-docs-08-multi-objective-optimization.html">多目标优化</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/trials.csv">35 次试验</a></td></tr>
+<tr><td>9</td><td><a href="representation-docs-09-gguf-and-quantization.html">GGUF 与量化误差</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/quantization.csv">精度对比</a></td></tr>
+<tr><td>10</td><td><a href="representation-docs-10-model-safety-evaluation.html">安全与能力评估</a></td><td><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/benign_requests.csv">无害请求</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/permissions.csv">Mock 权限</a></td></tr>
+</tbody></table></div>
+<p><a href="representation-docs-11-source-code-reading.html">论文及开源源码</a> · <a href="representation-docs-14-further-learning.html">进一步学习</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/notebooks/representation_engineering_lab.ipynb">Notebook</a></p>
+<h2 id="真实记录">真实记录</h2>
+<ul><li><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/run.json">CPU 运行环境</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">CPU 原始日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/pytest-mac.log">CPU 单测</a></li><li><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/run.json">CUDA 运行环境</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">CUDA 原始日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/pytest-cuda.log">CUDA 单测</a></li><li><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/browser-test.log">浏览器交互验证</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/tree/main/experiments/representation-engineering-lab/outputs/figures">十组 PNG 和 SVG 图表</a></li><li><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/configs/historical/source_receipt.json">历史资料只读来源</a>。历史 A 4/4、C 2/4 只说明这四对探针的观测。</li></ul></article></main></body></html>

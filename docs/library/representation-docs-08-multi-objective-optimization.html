@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>多目标优化与 Pareto Frontier</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/08-multi-objective-optimization.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>多目标优化与 Pareto Frontier</h1>
+<article><h2 id="多目标优化与-pareto-frontier">多目标优化与 Pareto Frontier</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>定义超参数、搜索空间、Trial、目标方向、约束及留出验证。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>单独最大化风格会掩盖副作用。保存多个目标能说明最终选择的成本。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>Grid Search 枚举离散组合，Random Search 按分布采样。Bayesian Optimization 用历史试验形成代理并选新点。TPE 分别估计较好和其余参数的密度，利用其比值选候选。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>f(α,λ)=(−style, KL, TV)；a 支配 b 当各维 aᵢ≤bᵢ 且至少一维严格小于。可行约束 KL≤.20，非目标 TV≤.10。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>α 是强度，λ 是人工方向混合系数。Trial 为一次固定组合评分，style 是目标概率，KL 与非目标 TV 分别度量不同漂移。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>A=(−.4,.13,.04)，B=(−.35,.18,.06)，C=(−.5,.25,.04)。A 支配 B；C 风格更强但是否选它取决于 KL 约束。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>校准和留出各 [96,6]。7×5=35 次组合，每次三个标量。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>逐试验保存参数和目标，可以重画前沿并检查失败。三目标比较为简单 O(k²) 扫描，小网格可直接执行。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/model.py">模型与 Hook</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/geometry.py">数学函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/src/evaluation.py">评估函数</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">完整实验模块</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">可运行入口</a></p>
+<p>当前实验函数的完整实现如下，依赖由上方完整模块导入。</p>
+<pre><code>def search_study(g):
+    calibration = 0.5 * torch.randn(96, 6, generator=g, dtype=torch.float64)
+    test = 0.5 * torch.randn(96, 6, generator=g, dtype=torch.float64)
+
+    def score(base, strength, mix):
+        # Two synthetic update styles. Their nuisance effects trade off differently.
+        delta = torch.tensor([1 - 0.38*mix, -0.85 + 0.16*mix, 0.82 - 0.77*mix,
+                              -0.64 + 0.70*mix, 0.22 - 0.42*mix, 0.24*mix], dtype=base.dtype)
+        changed = base + strength * delta
+        p = changed.softmax(-1)
+        tv = (0.5 * (changed[:, 2:].softmax(-1)-base[:, 2:].softmax(-1)).abs().sum(-1)).mean()
+        return {&quot;style_probability&quot;:p[:, 0].mean().item(), &quot;kl&quot;:kl_logits(base, changed).mean().item(),
+                &quot;non_target_tv&quot;:tv.item()}
+
+    trials = []
+    for strength in (0., 0.3, 0.6, 1.0, 1.6, 2.3, 3.2):
+        for mix in (0., 0.25, 0.5, 0.75, 1.):
+            trials.append({&quot;trial&quot;:len(trials), &quot;alpha&quot;:strength, &quot;mix&quot;:mix, **score(calibration, strength, mix)})
+    indices = pareto_indices([(-row[&quot;style_probability&quot;], row[&quot;kl&quot;], row[&quot;non_target_tv&quot;]) for row in trials])
+    for row in trials:
+        row[&quot;pareto&quot;] = row[&quot;trial&quot;] in indices
+        row[&quot;feasible&quot;] = row[&quot;kl&quot;] &lt;= 0.20 and row[&quot;non_target_tv&quot;] &lt;= 0.10
+    best = max((r for r in trials if r[&quot;feasible&quot;]), key=lambda r: r[&quot;style_probability&quot;])
+    return {&quot;trials&quot;:trials, &quot;pareto_indices&quot;:indices,
+            &quot;constraints&quot;:{&quot;kl_max&quot;:0.20, &quot;non_target_tv_max&quot;:0.10}, &quot;selected&quot;:best,
+            &quot;held_out&quot;:score(test, best[&quot;alpha&quot;], best[&quot;mix&quot;]), &quot;held_out_baseline&quot;:score(test, 0.0, 0.0)}</code></pre>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>对每个组合打分、归一化目标方向、标记前沿和可行点。用阈值选出可行最强风格，再到独立数据验证。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<pre><code>bash experiments/run_mac.sh</code></pre>
+<p>该命令复跑十组。当前章节读取 outputs/metrics/08.json。远端运行参数见 <a href="representation-readme.html">README</a>。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<p>Mac M4 CPU · PyTorch 2.8.0 · seed 20261209。<a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/metrics/08.json">Mac CPU JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/remote/metrics/08.json">RTX 4090 JSON</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">CPU 日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">CUDA 日志</a></p>
+<p>实际执行 35 次，非支配 Trial 共 27 次。</p>
+<div class="table-scroll"><table><thead><tr><th>集合</th><th>目标概率</th><th>KL</th><th>非目标 TV</th></tr></thead><tbody>
+<tr><td>校准选择</td><td>0.34011</td><td>0.17485</td><td>0.088011</td></tr>
+<tr><td>独立留出</td><td>0.35931</td><td>0.186</td><td>0.089285</td></tr>
+<tr><td>留出基准</td><td>0.16907</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>所选 Trial 24，α=1.6，mix=1.0。</p>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/08-grid-pareto-da25c937.png" alt="本节实测图" loading="lazy"></p>
+<p><a href="../assets/08-grid-pareto-7276146e.svg">SVG 原图</a></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>二维 KL/Style 图的前沿描边来自三目标；被二维直观看似压过的点仍可能有更低 TV。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>把测试集用于搜索后再作最终评估，或只存最优 Trial。留出违反阈值时应报告，不能重新调参掩盖。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>Heretic 给工程的参考在于配置、评分与试验日志分离。这里的 Grid Search 只作用于合成无害分布。参见 <a href="https://github.com/optuna/optuna">Optuna</a>。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>实际优化可兼顾显存、TTFT 与任务准确率。固定样本、评分版本和留出方案比选择某个采样器更重要。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<p>Pareto 最优等同部署最优吗？前者只是支配关系，部署还要明确业务约束和统计稳定性。</p>
+<h2 id="19-练习">19 练习</h2>
+<p>将 KL 阈值降至 .10，对照互动页选出的试验，改实验配置后再看留出结果。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>记录每次试验和三个目标，以校准约束选择并用独立数据验证。</p></article></main></body></html>

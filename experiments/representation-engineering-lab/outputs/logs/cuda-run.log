@@ -1,0 +1,34 @@
+Device: cuda requested: cuda torch: 2.7.1+cu128 seed: 20261209
+token_embedding            shape=[2, 12, 64] stride=[768, 64, 1] rms=1.00411
+embedding                  shape=[2, 12, 64] stride=[768, 64, 1] rms=1.42063
+blocks.0.resid_pre         shape=[2, 12, 64] stride=[768, 64, 1] rms=1.42063
+blocks.0.attention         shape=[2, 12, 64] stride=[768, 64, 1] rms=0.19138
+blocks.0.resid_mid         shape=[2, 12, 64] stride=[768, 64, 1] rms=1.43059
+blocks.0.mlp               shape=[2, 12, 64] stride=[768, 64, 1] rms=0.21355
+blocks.0.resid_post        shape=[2, 12, 64] stride=[768, 64, 1] rms=1.44334
+blocks.1.resid_pre         shape=[2, 12, 64] stride=[768, 64, 1] rms=1.44334
+blocks.1.attention         shape=[2, 12, 64] stride=[768, 64, 1] rms=0.19963
+blocks.1.resid_mid         shape=[2, 12, 64] stride=[768, 64, 1] rms=1.45534
+blocks.1.mlp               shape=[2, 12, 64] stride=[768, 64, 1] rms=0.20484
+blocks.1.resid_post        shape=[2, 12, 64] stride=[768, 64, 1] rms=1.48220
+blocks.2.resid_pre         shape=[2, 12, 64] stride=[768, 64, 1] rms=1.48220
+blocks.2.attention         shape=[2, 12, 64] stride=[768, 64, 1] rms=0.19756
+blocks.2.resid_mid         shape=[2, 12, 64] stride=[768, 64, 1] rms=1.50136
+blocks.2.mlp               shape=[2, 12, 64] stride=[768, 64, 1] rms=0.20583
+blocks.2.resid_post        shape=[2, 12, 64] stride=[768, 64, 1] rms=1.51645
+blocks.3.resid_pre         shape=[2, 12, 64] stride=[768, 64, 1] rms=1.51645
+blocks.3.attention         shape=[2, 12, 64] stride=[768, 64, 1] rms=0.18804
+blocks.3.resid_mid         shape=[2, 12, 64] stride=[768, 64, 1] rms=1.52861
+blocks.3.mlp               shape=[2, 12, 64] stride=[768, 64, 1] rms=0.21445
+blocks.3.resid_post        shape=[2, 12, 64] stride=[768, 64, 1] rms=1.53223
+norm                       shape=[2, 12, 64] stride=[768, 64, 1] rms=1.00000
+logits                     shape=[2, 12, 128] stride=[1536, 128, 1] rms=0.57988
+03: computed grid, pca_first_component_abs_cosine, pca_top_variance_ratio, pca_formal_2d, pca_casual_2d in 0.373s
+04: computed checks in 0.034s
+05: computed sweep, baseline_restored, scope in 0.199s
+06: computed variants, input_annihilation_error, original_layer_weights_unchanged, output_count in 0.003s
+07: computed distribution_sweep, base_logits in 0.003s
+08: computed trials, pareto_indices, constraints, selected, held_out, held_out_baseline in 0.007s
+09: computed quantized, read_only_metadata, inventory in 0.005s
+10: computed simulated_benign_splits, mock_permissions, historical_qwen in 0.019s
+All 10 experiments recorded in outputs/remote

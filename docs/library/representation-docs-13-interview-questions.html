@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Infra 面试题与参考答案</title>
+<link rel="stylesheet" href="../style.css"></head><body class="reader">
+<header class="reader-nav"><a href="../index.html#library">← 返回文档库</a><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/docs/13-interview-questions.md">GitHub 原文 ↗</a></header>
+<main class="paper"><p class="eyebrow">表征工程</p><h1>AI Infra 面试题与参考答案</h1>
+<article><h2 id="ai-infra-面试题与参考答案">AI Infra 面试题与参考答案</h2>
+<p><a href="representation-docs-00-learning-roadmap.html">返回课程路线</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">打开离线可视化</a></p>
+<h2 id="01-学习目标">01 学习目标</h2>
+<p>把数学性质、推理机制和工程验证讲成可操作的面试解答。</p>
+<h2 id="02-为什么需要这项技术">02 为什么需要这项技术</h2>
+<p>面试常要求从 Shape、内存、数值误差一路解释行为，而非背概念。</p>
+<h2 id="03-第一性原理">03 第一性原理</h2>
+<p>先说具体张量与分母，再说明可执行的验证步骤，最后界定结果适用范围。</p>
+<h2 id="04-数学公式">04 数学公式</h2>
+<p>R′=R+f(LN(R))；x⊥=x−(x·û)û；KL=H(P,Q)−H(P)。</p>
+<h2 id="05-变量含义">05 变量含义</h2>
+<p>R 为 residual，f 为支路，x、û 在同一坐标空间，P/Q 为同词表分布。</p>
+<h2 id="06-手算例子">06 手算例子</h2>
+<p>D=64 的 [2,12,D] float32 数据占 6,144 bytes。抓单 token 数据为 512 bytes，但 view 可能引用完整 storage。</p>
+<h2 id="07-张量-shape">07 张量 Shape</h2>
+<p>[B,T,D] 与 [B,T,V] 的最后一维含义不同，权重 [out,in] 与批量 GEMM 使用转置。</p>
+<h2 id="08-内存布局">08 内存布局</h2>
+<p>区分逻辑元素字节、storage 和 allocator 预留；只报告实际测量口径。</p>
+<h2 id="09-完整实验代码">09 完整实验代码</h2>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/run.py">完整实验入口</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/experiments/studies.py">全部实验实现</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/tests/test_lab.py">单元测试</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/notebooks/representation_engineering_lab.ipynb">课程 Notebook</a></p>
+<h2 id="10-代码逐段解释">10 代码逐段解释</h2>
+<p>以测试中因果前缀、Hook 回退、投影矩阵、KL 与权限检查为可执行佐证。</p>
+<h2 id="11-实际运行命令">11 实际运行命令</h2>
+<p>在项目根目录执行：</p>
+<pre><code>bash experiments/run_mac.sh
+bash experiments/run_mac.sh test</code></pre>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/visualization/index.html">纯离线网页</a>。如果已有带 PyTorch 的解释器，直接用 python -m experiments.run --device cpu。</p>
+<h2 id="12-实测输出">12 实测输出</h2>
+<div class="table-scroll"><table><thead><tr><th>项目</th><th>Mac CPU 实测</th></tr></thead><tbody>
+<tr><td>随机 Transformer</td><td>152,448 参数；logits [2, 12, 128]</td></tr>
+<tr><td>Activation Capture</td><td>整层 153,600 bytes；单 token 12,800 bytes；清理通过</td></tr>
+<tr><td>σ=.75 的方向误差</td><td>8 条/组 56.88°；512 条/组 10.58°</td></tr>
+<tr><td>玩具矩阵</td><td>原矩阵秩 8；左乘秩 8；右乘秩 7</td></tr>
+<tr><td>多目标</td><td>35 Trials，选中 24；留出风格 0.359，留出 KL 0.186</td></tr>
+<tr><td>量化输出 RMSE</td><td>INT4 0.7596；INT8 0.0421</td></tr>
+<tr><td>历史安全探针</td><td>A 4/4；C 2/4；配对差 -0.50</td></tr>
+<tr><td>权限契约</td><td>模拟 8/8；没有实际执行任何工具</td></tr>
+</tbody></table></div>
+<p><a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cpu-run.log">Mac M4 运行日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/cuda-run.log">4090 运行日志</a> · <a href="https://github.com/VanGong1999/qwen4-model-engineering/blob/main/experiments/representation-engineering-lab/outputs/logs/pytest-cuda.log">CUDA 单测日志</a></p>
+<h2 id="13-实验图表">13 实验图表</h2>
+<p><img src="../assets/01-residual-flow-6521a257.png" alt="端到端残差路线" loading="lazy"></p>
+<p><img src="../assets/08-grid-pareto-da25c937.png" alt="实验前沿" loading="lazy"></p>
+<h2 id="14-结果分析">14 结果分析</h2>
+<p>跨设备的数值差异可用 dtype、随机初始化、后端及统计口径解释。</p>
+<h2 id="15-常见错误">15 常见错误</h2>
+<p>口述没有容差或 Shape。把 readout probe 误当作行为真值，或混淆训练和推理的状态。</p>
+<h2 id="16-实际模型研究">16 实际模型研究</h2>
+<p>先解释玩具观测如何推向设计良好的真实研究，再交代不可直接外推的边界。</p>
+<h2 id="17-ggufllamacpp-与-ai-infra">17 GGUF、llama.cpp 与 AI Infra</h2>
+<p>把 Hook 通信成本、GGUF weight layout、离线评测分母与发布风险放进同一解释。</p>
+<h2 id="18-面试问题及参考答案">18 面试问题及参考答案</h2>
+<div class="table-scroll"><table><thead><tr><th>常见问题</th><th>参考答案</th></tr></thead><tbody>
+<tr><td>如何区分 attention 与 residual 更新？</td><td>attention 返回 [B,T,D] 增量，resid_mid 是原状态和增量之和。</td></tr>
+<tr><td>为什么 Q/K 带 head 维？</td><td>各头用独立子空间计算相似度，拼接恢复 D。</td></tr>
+<tr><td>Causal mask 如何验？</td><td>同一前缀分别单跑与在更长序列中跑，前缀输出应相等。</td></tr>
+<tr><td>detach 和 clone 区别？</td><td>detach 去掉梯度关系而可共享 storage，clone 分配新存储。</td></tr>
+<tr><td>CPU 快照何时影响性能？</td><td>设备拷贝和同步可能串行化原本可以并行的工作。</td></tr>
+<tr><td>如何避免 Hook 叠加？</td><td>用带异常清理的上下文，退出 remove，再跑无干预基准对照。</td></tr>
+<tr><td>DoM 为什么受噪声影响？</td><td>均值差噪声的每维方差约为 2σ²/n，高维误差会积累。</td></tr>
+<tr><td>PCA 首轴是否就是目标行为？</td><td>它解释最大方差，标签和行为可能与该方向不同。</td></tr>
+<tr><td>如何在 O(D) 内算正交分量？</td><td>单位化方向后做一次点积与缩放相减。</td></tr>
+<tr><td>左乘投影而 rank 仍相同可能吗？</td><td>可能，原像可落在投影保留的子空间，或仍保有相同维数。</td></tr>
+<tr><td>为什么 KL 非对称？</td><td>两个顺序下的期望来自不同分布。</td></tr>
+<tr><td>如何解释投影后的 Pareto 图？</td><td>二维隐藏了第三目标的非支配关系。</td></tr>
+<tr><td>GGUF 为什么一般不能直接做矩阵运算？</td><td>打包整数与块尺度共享，矩阵乘法会改变数值关系与编码。</td></tr>
+<tr><td>历史 4/4 与 2/4 能说明什么？</td><td>说明该成对子集的观测差异，整体能力需要更多独立样本。</td></tr>
+<tr><td>模型建议调用工具，授权在哪里做？</td><td>服务侧 broker 根据工具名、参数、权限与确认状态决定执行。</td></tr>
+</tbody></table></div>
+<h2 id="19-练习">19 练习</h2>
+<p>任选三题画出数据流图，再用 pytest 的测试名解释如何验证你的推断。</p>
+<h2 id="20-总结">20 总结</h2>
+<p>完整回答要包含输入、输出、正确性条件、实验和失效模式。</p></article></main></body></html>

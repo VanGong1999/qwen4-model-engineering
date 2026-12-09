@@ -1,0 +1,42 @@
+usage: modelscope download [-h] [--repo-type {model,dataset}]
+                           [--revision REVISION] [--cache-dir CACHE_DIR]
+                           [--local-dir LOCAL_DIR] [--max-workers MAX_WORKERS]
+                           [--include ALLOW_PATTERNS [ALLOW_PATTERNS ...]]
+                           [--exclude IGNORE_PATTERNS [IGNORE_PATTERNS ...]]
+                           [--force] [--continue-on-error]
+                           [--tracker-path TRACKER_PATH] [--retry-failed]
+                           [--total-timeout TOTAL_TIMEOUT]
+                           [repo_id] [files ...]
+
+positional arguments:
+  repo_id               Canonical 'owner/name' identifier.
+  files                 Optional list of file paths to download. Empty = full
+                        snapshot.
+
+options:
+  -h, --help            show this help message and exit
+  --repo-type {model,dataset}, --repo_type {model,dataset}
+                        Repository type.
+  --revision REVISION   Branch / tag / commit (default: master).
+  --cache-dir CACHE_DIR
+                        Override cache directory.
+  --local-dir LOCAL_DIR
+                        Download directly to this directory (bypasses cache).
+  --max-workers MAX_WORKERS
+                        Concurrency for full-repo snapshot downloads.
+  --include ALLOW_PATTERNS [ALLOW_PATTERNS ...]
+                        Glob to include (snapshot mode). Repeatable.
+  --exclude IGNORE_PATTERNS [IGNORE_PATTERNS ...]
+                        Glob to exclude (snapshot mode). Repeatable.
+  --force               Re-download even if cached.
+  --continue-on-error   Continue with a persistent report; exit 3 for PARTIAL.
+  --tracker-path TRACKER_PATH
+                        Single hidden JSON for recovery hints and summary,
+                        outside downloaded contents.
+  --retry-failed        Explicitly reset isolated files' recovery budgets.
+  --total-timeout TOTAL_TIMEOUT
+                        Per-file time budget in seconds, covering lock waits,
+                        probes, transfers, retries and validation. 0 means no
+                        limit (the default); idle timeouts and low-speed
+                        detection still apply. Overrides
+                        MODELSCOPE_DOWNLOAD_TOTAL_TIMEOUT.

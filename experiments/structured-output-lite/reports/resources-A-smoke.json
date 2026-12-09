@@ -1,0 +1,8 @@
+{
+  "pid": 27450,
+  "samples": 47,
+  "peak_process_rss_bytes": 26483834880,
+  "baseline_gpu_mib": 1,
+  "peak_device_mib": 20751,
+  "peak_device_delta_mib": 20750
+}
