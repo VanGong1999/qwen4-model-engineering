@@ -255,6 +255,13 @@ function selectGroup(group, chosen=null) {
 async function openTable(id) {
   const table=state.archive.find(entry=>entry.id===id);
   if(!table) return;
+  if(state.table?.id===id && state.rows.length){
+    state.query="";
+    state.page=0;
+    $("archive-search").value="";
+    renderTable();
+    return;
+  }
   const ticket=++state.generation;
   state.table=table;
   state.rows=[];
@@ -264,12 +271,18 @@ async function openTable(id) {
   state.query="";
   $("archive-search").value="";
   $("archive-grid").textContent="加载数据中…";
+  $("archive-count").textContent="";
+  $("archive-numeric").disabled=true;
+  $("archive-next").disabled=true;
+  $("archive-back").disabled=true;
+  $("archive-histogram").replaceChildren();
   $("archive-description").replaceChildren(node("span",table.hint+" · "+table.count.toLocaleString()+" 行"),
     href(table.csv,"CSV ↓",{download:""}),href(table.json,"JSON ↓",{download:""}),href(table.source,"原始记录 ↗"));
   try {
     const rows=await getJson(table.json);
     if(ticket!==state.generation) return;
     state.rows=rows;
+    $("archive-numeric").disabled=false;
     selectOptions($("archive-numeric"),[["","不显示"],...table.columns.filter(col=>rows.some(v=>goodNumber(v[col]))).map(col=>[col,displayNames[col]||col])]);
     renderTable();
   } catch(error) {
